@@ -704,25 +704,7 @@ body[data-sub] #ausstattung>div[style*="max-width:1500px"],#loslegen>div[style*=
   #einstieg [data-kasten] [data-zug]{display:block!important;visibility:visible!important;animation:none!important}
 }
 
-</style>
-<noscript><style>
-body:not([data-sub]) #preise{margin-top:0!important}
-/* Ohne Skript: kein Vorhang, kein Menü-Overlay, keine Fortschrittsleiste, kein Reel */
-[data-if="booting"],[data-progress],[data-mbar],[data-reel-toggle]{display:none!important}
-[data-nav]{animation:none!important;background:rgba(5,5,6,.72)!important}
-@media (max-width:900px){body:has([data-kopf-film]) [data-nav]{background:#050506!important}}
-[style*="animation"]{animation-delay:0s!important}
-/* Der Öffnungsstatus kommt aus Skript — ohne Skript steht die feste Zeit */
-[data-text="statusText"]::after{content:"TÄGLICH 06:00–00:00 UHR"}
-/* Der rote Vorhang trägt die Preise — ohne Skript steht er offen */
-[data-wipe]{clip-path:none!important;position:relative!important}
-@media (max-width:900px){body:not([data-sub]) [data-areas]{height:auto!important}body:not([data-sub]) #ausstattung{height:auto!important;margin-top:0!important}}
-/* Aufklappbares steht ohne Skript offen */
-[data-faq-body]{max-height:none!important}[data-faq-icon]{display:none!important}
-[data-area-copy]{max-height:none!important;opacity:1!important;margin-top:14px!important}
-</style></noscript>
-<style>
-/* ---- „Derselbe Dienstag" (Konzept) ----
+/* ---- „Derselbe Dienstag" ----
    Ein Gedanke trägt alles: Die Schrift wird stärker. Dieselben fünf Momente, dünn und
    grau am Anfang, fett und hell am Ende. Dazu geht in der Halle langsam das Licht an. */
 #dienstag{position:relative;isolation:isolate;overflow:hidden;overflow:clip;background:#050506;color:#F2EFEA;padding:clamp(92px,11vh,124px) clamp(18px,4vw,64px) clamp(36px,5vh,60px)}
@@ -923,7 +905,24 @@ body:not([data-sub]) #preise{margin-top:0!important}
   /* nach einem Jahr geht das Licht an wie eine Neonröhre: einmal kurz, dann ganz */
   #dienstag[data-stufe="3"] [data-di-licht]{transition:opacity .9s linear(0,1 18%,.4 30%,1)}
 }
-</style><style>body::after{content:"Testversion";position:fixed;z-index:86;left:12px;bottom:12px;padding:4px 9px;border:1px solid rgba(242,239,234,.45);background:#050506;color:#F2EFEA;font:500 12px/1.3 'IBM Plex Mono',monospace;pointer-events:none}@media (max-width:900px){body::after{left:50%;bottom:auto;top:calc(21px + env(safe-area-inset-top,0px));transform:translateX(-50%)}}</style></head>
+</style>
+<noscript><style>
+body:not([data-sub]) #preise{margin-top:0!important}
+/* Ohne Skript: kein Vorhang, kein Menü-Overlay, keine Fortschrittsleiste, kein Reel */
+[data-if="booting"],[data-progress],[data-mbar],[data-reel-toggle]{display:none!important}
+[data-nav]{animation:none!important;background:rgba(5,5,6,.72)!important}
+@media (max-width:900px){body:has([data-kopf-film]) [data-nav]{background:#050506!important}}
+[style*="animation"]{animation-delay:0s!important}
+/* Der Öffnungsstatus kommt aus Skript — ohne Skript steht die feste Zeit */
+[data-text="statusText"]::after{content:"TÄGLICH 06:00–00:00 UHR"}
+/* Der rote Vorhang trägt die Preise — ohne Skript steht er offen */
+[data-wipe]{clip-path:none!important;position:relative!important}
+@media (max-width:900px){body:not([data-sub]) [data-areas]{height:auto!important}body:not([data-sub]) #ausstattung{height:auto!important;margin-top:0!important}}
+/* Aufklappbares steht ohne Skript offen */
+[data-faq-body]{max-height:none!important}[data-faq-icon]{display:none!important}
+[data-area-copy]{max-height:none!important;opacity:1!important;margin-top:14px!important}
+</style></noscript>
+<style>body::after{content:"Testversion";position:fixed;z-index:86;left:12px;bottom:12px;padding:4px 9px;border:1px solid rgba(242,239,234,.45);background:#050506;color:#F2EFEA;font:500 12px/1.3 'IBM Plex Mono',monospace;pointer-events:none}@media (max-width:900px){body::after{left:50%;bottom:auto;top:calc(21px + env(safe-area-inset-top,0px));transform:translateX(-50%)}}</style></head>
 <body>
 <a data-skip href="#haltung">Zum Inhalt springen</a>
 <div data-if="booting" style="display:contents">
@@ -1049,7 +1048,7 @@ body:not([data-sub]) #preise{margin-top:0!important}
 
 <section id="dienstag" data-screen-label="Derselbe Dienstag">
   <div data-di-inner>
-    <div data-di-nacht aria-hidden="true"><img loading="lazy" decoding="async" src="assets/test/halle-nacht.jpg" alt=""></div>
+    <div data-di-nacht aria-hidden="true"><img loading="lazy" decoding="async" src="assets/halle-nacht.jpg" alt=""></div>
     <div data-di-licht aria-hidden="true"><picture><source media="(max-width: 600px) and (orientation: portrait)" srcset="assets/gal-hall-720.jpg 720w, assets/gal-hall.jpg 1600w" sizes="100vw"><img loading="lazy" decoding="async" src="assets/halle-racks.jpg" srcset="assets/halle-racks-720.jpg 720w, assets/halle-racks.jpg 1800w" sizes="(max-width: 900px) 50vw, 100vw" alt=""></picture></div>
     <h2>Derselbe Dienstag <span data-di-wann><span data-s="0">wie immer.</span><span data-s="1">4 Wochen später.</span><span data-s="2">12 Wochen später.</span><span data-s="3">ein Jahr später.</span></span></h2>
     <p data-di-ehrlich><span data-lang>Angenommen, zwei Trainings pro Woche kommen dazu. Die Geschichte ist ausgedacht und kein Versprechen: Was sich wann ändert, ist bei jedem anders.</span><span data-kurz>Angenommen: ab heute zweimal Training pro Woche. Ausgedacht, kein Versprechen.</span></p>
@@ -1195,7 +1194,7 @@ body:not([data-sub]) #preise{margin-top:0!important}
     <div data-faq-side style="position:sticky;top:clamp(90px,14vh,140px)">
       <div style="display:flex;align-items:center;gap:14px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.26em;color:#9A9AA2"><span style="display:block;width:28px;height:1px;background:#E10600"></span>06 — FRAGEN</div>
       <h2 data-luft style="margin:clamp(22px,3vw,40px) 0 0;font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:clamp(52px,7.5vw,130px);line-height:.86;text-transform:uppercase;color:#F2EFEA">Kurz geklärt<span style="color:#E10600">.</span></h2>
-      <p style="margin:clamp(18px,2vw,28px) 0 0;max-width:36ch;font-size:15px;line-height:1.7;color:#9A9AA2">Was nicht dabei ist: kurz anrufen.<br><span style="white-space:nowrap"><a href="tel:+4916090285812" style="color:#F2EFEA;border-bottom:1px solid rgba(225,6,0,.6)">0160 90285812</a>, täglich 06:00–00:00 Uhr.</span></p>
+      <p style="margin:clamp(18px,2vw,28px) 0 0;max-width:36ch;font-size:15px;line-height:1.7;color:#9A9AA2">Was nicht dabei ist: kurz anrufen.<br><span style="white-space:nowrap"><a href="tel:+4916090285812" style="color:#F2EFEA;border-bottom:1px solid rgba(225,6,0,.6)">0160 90285812</a></span></p>
       <a data-mehr href="neu-hier.html#faq">Alle Fragen <span aria-hidden="true">→</span></a>
     </div>
     <div style="display:flex;flex-direction:column;border-top:1px solid rgba(255,255,255,.12)">
@@ -1280,5 +1279,6 @@ body:not([data-sub]) #preise{margin-top:0!important}
 <svg data-grain aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:60;opacity:.07;pointer-events:none;mix-blend-mode:overlay"><filter id="grainL"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"></feTurbulence></filter><rect width="100%" height="100%" filter="url(#grainL)"></rect></svg>
 <script src="assets/js/site.js"></script>
 <script src="assets/js/marquee.js"></script>
-<script src="assets/test/dienstag.js"></script></body>
+<script src="assets/js/dienstag.js"></script>
+</body>
 </html>

@@ -1,4 +1,4 @@
-/* „Derselbe Dienstag" (Konzept): dranbleiben, und der Tag verändert sich.
+/* „Derselbe Dienstag": dranbleiben, und der Tag verändert sich.
    Tippen schaltet zum nächsten Zeitpunkt. Wer hält, zählt die Wochen langsam durch, nach einer
    kurzen Lesepause auch über mehrere Zeitpunkte. Angefangenes läuft nach dem Loslassen zu Ende
    oder zurück, es bleibt nie eine Scheibe auf halbem Weg stehen. */
