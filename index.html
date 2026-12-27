@@ -7,12 +7,12 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex,nofollow">
 <title>Testversion: HSK Performance Center — Fitnessstudio in Brilon</title>
-<meta name="description" content="Fitnessstudio in Brilon für den Einstieg und für Erfahrene: persönliche Einweisung, Personal Training, Probetraining ohne Termin. Täglich 06–24 Uhr.">
+<meta name="description" content="Fitnessstudio in Brilon für den Einstieg und für Erfahrene: persönliche Einweisung, Personal Training, Probetraining ohne Termin. Täglich 06:00–00:00 Uhr.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_DE">
 <meta property="og:site_name" content="HSK Performance Center">
 <meta property="og:title" content="HSK Performance Center — Fitnessstudio in Brilon">
-<meta property="og:description" content="Fitnessstudio in Brilon für den Einstieg und für Erfahrene: persönliche Einweisung, Personal Training, Probetraining ohne Termin. Täglich 06–24 Uhr.">
+<meta property="og:description" content="Fitnessstudio in Brilon für den Einstieg und für Erfahrene: persönliche Einweisung, Personal Training, Probetraining ohne Termin. Täglich 06:00–00:00 Uhr.">
 <meta property="og:url" content="https://chaos20140.github.io/hsk-testversion/">
 <meta property="og:image" content="https://chaos20140.github.io/hsk-testversion/assets/cine-rise-poster.jpg">
 <meta property="og:image:width" content="1600">
@@ -342,6 +342,8 @@ body[data-sub] [data-ein-plan]{margin-top:0}
 
 [data-hero-after]>div:last-child{line-height:.98!important}
 
+[data-hero-name]{font-size:.47em;line-height:1.05;margin-bottom:.16em;color:#F2EFEA;white-space:nowrap}
+
 [data-hero-sec]{height:170vh!important}
 [data-areas]{height:250vh!important}
 #haltung{padding:clamp(80px,9vw,140px) clamp(18px,4vw,64px) 0}
@@ -356,12 +358,37 @@ body[data-sub] [data-ein-plan]{margin-top:0}
 [data-st-team] figure{margin:0;aspect-ratio:4/5;overflow:hidden;background:#0E0E11}
 [data-st-team] img,[data-st-bilder] img,[data-tr-bereiche] img{width:100%;height:100%;object-fit:cover;display:block}
 [data-st-text] p{margin-top:clamp(18px,2vw,28px)}
-[data-st-zahlen]{margin:clamp(24px,2.8vw,40px) 0 clamp(12px,1.4vw,20px);padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12)}
+[data-st-zahlen]{margin:clamp(24px,2.8vw,40px) 0 clamp(12px,1.4vw,20px);padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12)}
 [data-st-zahlen] li{padding:18px 0}
 [data-st-zahlen] li+li{padding-left:clamp(12px,1.6vw,24px);border-left:1px solid rgba(255,255,255,.12)}
 [data-st-zahlen] strong{display:block;font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:clamp(32px,3.6vw,58px);line-height:1;color:#F2EFEA;white-space:nowrap}
 [data-st-zahlen] i{font-style:normal;color:#E10600}
 [data-st-zahlen] span{display:block;margin-top:6px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#9A9AA2}
+[data-stimmen]{max-width:1500px;margin:clamp(48px,5.5vw,88px) auto 0;padding-top:clamp(26px,2.6vw,40px);border-top:1px solid rgba(255,255,255,.12);display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:14px clamp(28px,5vw,90px)}
+[data-stimmen-kopf] p{display:flex;align-items:center;gap:14px;margin:0;color:#E10600}
+[data-stimmen-kopf] strong{font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:clamp(52px,5vw,84px);line-height:.9;color:#F2EFEA}
+[data-stimmen-kopf] i{font-style:normal;color:#E10600}
+[data-stimmen-kopf] svg{width:108px;height:20px;fill:currentColor}
+[data-stimmen-kopf] a{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:15px;color:#F2EFEA;text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:5px}
+[data-stimmen-liste]{list-style:none;margin:0;padding:0;display:flex;gap:clamp(24px,3vw,52px)}
+[data-stimmen-liste] li{flex:1 1 0;min-width:0;max-width:760px;display:flex;flex-direction:column;gap:14px}
+[data-stimmen-liste] blockquote{margin:0;font-size:clamp(20px,1.7vw,27px);line-height:1.4;color:#F2EFEA;text-wrap:pretty}
+[data-stimmen-liste] cite{font-style:normal;font-size:15px;color:#9A9AA2}
+[data-stimmen-hinweis]{grid-column:2;margin:0;font-size:13px;line-height:1.5;color:#9A9AA2}
+:where(html[data-maus]) [data-stimmen-kopf] a:hover{text-decoration-color:#E10600}
+@media (max-width:900px){
+  [data-stimmen]{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:20px;padding-top:22px}
+  [data-stimmen-kopf]{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px}
+  [data-stimmen-kopf] p{gap:10px}
+  [data-stimmen-kopf] strong{font-size:38px}
+  [data-stimmen-kopf] svg{width:86px;height:16px}
+  [data-stimmen-liste]{gap:20px;margin:0 calc(clamp(18px,4vw,64px)*-1);padding:0 clamp(18px,4vw,64px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 clamp(18px,4vw,64px);scrollbar-width:none;overscroll-behavior-x:contain}
+  [data-stimmen-liste]::-webkit-scrollbar{display:none}
+  [data-stimmen-liste] li{flex:0 0 100%;scroll-snap-align:start}
+  [data-stimmen-liste] li:not(:only-child){flex-basis:84%}
+  [data-stimmen-liste] li+li{padding-left:20px;border-left:1px solid rgba(255,255,255,.12)}
+  [data-stimmen-hinweis]{grid-column:1}
+}
 
 [data-st-halle]{max-width:1628px;margin:0 auto;padding:clamp(72px,8vw,130px) clamp(18px,4vw,64px) clamp(40px,4vw,64px)}
 [data-st-kopf]{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:24px clamp(28px,5vw,90px);align-items:end}
@@ -569,6 +596,89 @@ body[data-sub] #ausstattung>div[style*="max-width:1500px"],#loslegen>div[style*=
 [data-rights] span{padding:13px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:15px;color:#DCDCE2}
 
 
+@media (min-width:901px){[data-nur-m]{display:none!important}}
+@media (max-width:900px){
+    body:not([data-sub]) main [data-st-label],[data-hero-after]>div:first-child,[data-areas-index]>div:first-child,[data-wipe-label],
+  body:not([data-sub]) [data-faq-side]>div:first-child,body:not([data-sub]) [data-faq-side]>p,body:not([data-sub]) [data-faq-side]>a,
+  body:not([data-sub]) #kontakt>div>div:first-child,body:not([data-sub]) [data-ein-text] [data-ein-label]{display:none!important}
+
+    [data-hero-sec]{height:170vh!important}
+  [data-red-facts],[data-red-cta]>span,[data-hero-hud]>div>:not([data-reel-toggle]){display:none!important}
+    [data-red-cta] a{scroll-margin-bottom:-90px}
+    [data-red] p,#loslegen p,#loslegen a[href^="tel:"]{color:#fff!important;border-color:rgba(255,255,255,.6)!important}
+  [data-hero-hud]{z-index:3;top:max(68px,calc(env(safe-area-inset-top) + 56px))!important;right:max(18px,env(safe-area-inset-right))!important}
+  [data-reel-toggle]{width:44px;height:44px;margin:0;padding:0;justify-content:center;background:rgba(5,5,6,.45)}
+  [data-reel-toggle]>span{display:none!important}
+  [data-reel-toggle]::before{content:"";width:3px;height:12px;border:solid #F2EFEA;border-width:0 3px;box-sizing:content-box}
+  html[data-reel="paused"] [data-reel-toggle]::before{width:0;height:0;border-color:transparent transparent transparent #F2EFEA;border-width:7px 0 7px 11px;margin-left:3px}
+
+    #haltung{padding-top:0!important;padding-bottom:48px}
+  #haltung>[data-marquee]{display:none!important}
+  [data-st-team]{gap:28px}
+  [data-st-team] figure{margin:0 calc(clamp(18px,4vw,64px)*-1);aspect-ratio:6/5}
+  [data-st-text] h2{margin-top:0;font-size:clamp(40px,12.8vw,84px)}
+
+    body:not([data-sub]) #einstieg{--vh:2.4;--zl:3}
+  body:not([data-sub]) #einstieg br[data-schmal],body:not([data-sub]) [data-hantel],body:not([data-sub]) [data-ein-knopf]{display:none!important}
+  body:not([data-sub]) [data-ein-text]{--vh:2.4;--zl:3}
+  body:not([data-sub]) [data-ein-plan]{margin-top:calc(var(--k)*1.5)}
+  body:not([data-sub]) #einstieg [data-ein-cta]{align-items:flex-start;margin-top:calc(var(--k)*.5);margin-bottom:28px}
+  body:not([data-sub]) #einstieg [data-ein-cta] [data-linkstrich]{clip-path:inset(-40% -3% -40% -3%)}
+
+    body:not([data-sub]) [data-areas]{height:310vh!important}
+  body:not([data-sub]) #ausstattung{display:flex;flex-direction:column;justify-content:flex-end;height:200vh;height:200dvh;margin-top:-200vh;margin-top:-200dvh;background:none!important;pointer-events:none}
+  [data-wipe]{flex:none;pointer-events:auto}
+  [data-st-halle]{display:none}
+  [data-areas-stage]>div:nth-last-child(-n+3){display:none!important}
+  [data-area-row]{grid-template-columns:minmax(0,1fr)!important}
+  [data-area-row]>span:not([data-area-bar]){display:none!important}
+  [data-area-copy]{font-size:15px!important}
+
+    [data-st-preis]{gap:20px;padding-bottom:52px}
+  [data-mbar]{border-top:4px solid #050506!important}
+
+    body:not([data-sub]) #faq{padding-bottom:52px!important}
+  body:not([data-sub]) #faq>[data-two]{border-top:0!important;padding-top:56px!important;gap:22px!important}
+  body:not([data-sub]) #faq h2,body:not([data-sub]) #kontakt h2{margin:0!important;font-size:clamp(40px,12.8vw,84px)!important}
+  body:not([data-sub]) #kontakt{padding-bottom:52px!important}
+  body:not([data-sub]) #kontakt>div{padding-top:52px!important}
+  body:not([data-sub]) #kontakt h2{font-size:min(11.3vw,84px)!important;white-space:nowrap;-webkit-hyphens:manual;hyphens:manual}
+  [data-ort]{margin:8px 0 26px;font-size:18px;color:#C4C4CA}
+  body:not([data-sub]) #kontakt [data-kv]:first-child{display:none!important}
+  body:not([data-sub]) #kontakt [data-kv]{padding:12px 0!important}
+  body:not([data-sub]) #kontakt [data-kv]:has(>a){align-items:center;padding:3px 0!important}
+
+    html[data-ende] [data-mbar]{transform:translate3d(0,110%,0)!important;visibility:hidden;transition:transform .5s cubic-bezier(.16,1,.3,1),visibility 0s .5s!important}
+  main:has(>#loslegen)+footer{padding-bottom:calc(32px + env(safe-area-inset-bottom))!important}
+  footer>div:first-child>div:not(:first-child)>a,[data-on-click="loadMap"]{min-height:44px!important}
+  footer{padding-top:34px!important}
+  footer>div:first-child{display:flex!important;flex-direction:column;gap:0!important}
+  footer>div:first-child>div:nth-child(-n+3){order:1}
+  footer>div:last-of-type{margin-top:16px!important}
+  footer>div:first-child>div:first-child,footer>div:first-child>div:nth-child(2)>:not([href$="#partner"]),footer>div:first-child>div:nth-child(3)>:not([href*="facebook"]),
+  footer>div:first-child>div>span:first-child,footer a[href$="#top"],footer a[href$="#inhalt"]{display:none!important}
+  body:not([data-sub]) footer>div:first-child>div:nth-child(4){display:none!important}
+}
+@media (max-width:600px){
+    [data-area-copy]::before{content:"";float:left;width:0;height:3.3em}
+  [data-area-copy][style*="160px"]{max-height:5.2em!important}
+  #loslegen [data-hh]{width:100%;justify-content:center}
+}
+@media (max-width:900px) and (orientation:portrait) and (min-height:600px){
+    body:not([data-sub]) #preise{margin-top:-48px;scroll-margin-top:calc(100vh - 48px);scroll-margin-top:calc(100dvh - 48px)}
+}
+@media (max-width:900px) and (orientation:portrait) and (max-height:600px){
+  [data-areas-index]>[data-mehr]{display:none!important} }
+@media (max-width:900px) and (orientation:landscape) and (max-height:500px){
+  [data-areas-h2],[data-areas-index]>[data-mehr]{display:none!important}
+  [data-areas-index]{padding-top:4px!important}
+  [data-area-row]{padding-top:8px!important;padding-bottom:8px!important}
+}
+@media (max-width:359px){
+  body:not([data-sub]) #kontakt [data-kv]{grid-template-columns:94px minmax(0,1fr)!important;gap:8px!important}
+  body:not([data-sub]) #kontakt [data-kv]>span:last-child{font-size:15px!important}
+}
+
 @media print{
   [data-nav],[data-overlay],[data-mbar],[data-progress],[data-boot],[data-if="booting"],svg[aria-hidden="true"],video{display:none!important}
   body{background:#fff!important;color:#000!important}
@@ -578,14 +688,16 @@ body[data-sub] #ausstattung>div[style*="max-width:1500px"],#loslegen>div[style*=
 
 </style>
 <noscript><style>
+body:not([data-sub]) #preise{margin-top:0!important}
 /* Ohne Skript: kein Vorhang, kein Menü-Overlay, keine Fortschrittsleiste, kein Reel */
 [data-if="booting"],[data-progress],[data-mbar],[data-reel-toggle]{display:none!important}
 [data-nav]{animation:none!important;background:rgba(5,5,6,.72)!important}
 [style*="animation"]{animation-delay:0s!important}
 /* Der Öffnungsstatus kommt aus Skript — ohne Skript steht die feste Zeit */
-[data-text="statusText"]::after{content:"TÄGLICH 06 — 24 UHR"}
+[data-text="statusText"]::after{content:"TÄGLICH 06:00–00:00 UHR"}
 /* Der rote Vorhang trägt die Preise — ohne Skript steht er offen */
 [data-wipe]{clip-path:none!important;position:relative!important}
+@media (max-width:900px){body:not([data-sub]) [data-areas]{height:auto!important}body:not([data-sub]) #ausstattung{height:auto!important;margin-top:0!important}}
 /* Aufklappbares steht ohne Skript offen */
 [data-faq-body]{max-height:none!important}[data-faq-icon]{display:none!important}
 [data-area-copy]{max-height:none!important;opacity:1!important;margin-top:14px!important}
@@ -758,6 +870,7 @@ body[data-sub] #ausstattung>div[style*="max-width:1500px"],#loslegen>div[style*=
   #dienstag[data-stufe] li:nth-child(4) [data-di-zahl]>*{grid-area:1/1;margin:0;font-size:inherit;line-height:inherit;color:#fff}
   [data-di-woche]{visibility:hidden;font-family:'IBM Plex Mono',monospace;font-weight:500;font-variant-numeric:tabular-nums}
   #dienstag[data-zaehlt] [data-di-woche]{visibility:visible}#dienstag[data-zaehlt] [data-di-zahl] [data-s]{visibility:hidden;transition:none}
+  #dienstag[data-stufe="0"] [data-di-zahl] p{display:none!important} /* „0 Trainings" sagt nichts Neues */
   /* die Leiste füllt sich bis zum aktuellen Punkt, beim Halten läuft das nächste Stück mit */
   [data-di-stopps]{position:relative;margin:-1px -18px 0}[data-di-stopps] label{min-height:46px}
   [data-di-stopps] span,[data-di-stopps] input:checked+span{position:relative;padding:15px 0 13px;box-shadow:none;background:linear-gradient(#3A3A3E,#3A3A3E) 0 0/100% 4px no-repeat}
@@ -790,71 +903,6 @@ body[data-sub] #ausstattung>div[style*="max-width:1500px"],#loslegen>div[style*=
 @media (max-width:600px) and (orientation:portrait) and (prefers-reduced-motion:no-preference){
   /* nach einem Jahr geht das Licht an wie eine Neonröhre: einmal kurz, dann ganz */
   #dienstag[data-stufe="3"] [data-di-licht]{transition:opacity .9s linear(0,1 18%,.4 30%,1)}
-}
-
-/* ---- Alle waren mal neu (Muster) ---- Vorher und Nachher auf einem Bild. Die Trennlinie ist
-   eine Hantelscheibe, die beim Ziehen mitrollt. Links steht, wie es war, rechts, wie es ist;
-   der Satz darunter wird auf der Seite kräftiger, die man gerade zieht.
-   Die Sätze stehen bewusst in normaler Schreibweise: So spricht ein Mensch. */
-@property --vx{syntax:"<number>";inherits:true;initial-value:50}
-#stimmen{--vx:50;position:relative;background:#050506;color:#F2EFEA}
-[data-st-buehne]{display:grid;grid-template:"titel bild" auto "muster bild" 1fr "satz bild" auto "wahl bild" auto/minmax(0,1fr) minmax(0,1.12fr);gap:0 clamp(28px,4vw,72px);min-height:min(820px,94vh);padding-left:clamp(18px,4vw,64px)}
-#stimmen h2{grid-area:titel;margin:clamp(110px,13vh,132px) 0 0;max-width:8ch;font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:clamp(48px,6vw,96px);line-height:.95!important;text-transform:uppercase}
-[data-muster]{grid-area:muster;align-self:start;justify-self:start;margin:18px 0 0;padding:7px 12px;background:#F2EFEA;color:#050506;font-size:14px;line-height:1.35;max-width:46ch;text-wrap:balance}
-[data-st-bild]{grid-area:bild;position:relative;overflow:hidden;touch-action:pan-y pinch-zoom;cursor:ew-resize;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
-[data-st-bild] div[data-st]{position:absolute;inset:0}
-[data-st-bild] img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
-[data-st-v]{clip-path:inset(0 calc((100 - var(--vx))*1%) 0 0)}
-[data-st-linie]{position:absolute;top:0;bottom:0;left:calc(var(--vx)*1%);width:2px;margin-left:-1px;background:#F2EFEA;pointer-events:none}
-[data-st-griff]{position:absolute;top:50%;left:clamp(40px,calc(var(--vx)*1%),calc(100% - 40px));width:72px;height:72px;margin:-36px 0 0 -36px;pointer-events:none}
-[data-st-griff] svg{display:block;width:100%;height:100%;transform:rotate(calc((var(--vx) - 50)*var(--rolle,6)*1deg))}
-[data-st-marke]{position:absolute;top:clamp(104px,12vh,124px);left:18px;padding:6px 11px 7px;background:#F2EFEA;color:#050506;font-size:16px;line-height:1.2;font-weight:700;cursor:pointer;opacity:calc((var(--vx) - 14)/12)}
-[data-st-marke="n"]{left:auto;right:18px;background:#E10600;color:#fff;opacity:calc((86 - var(--vx))/12)}
-[data-st-bild] input{position:absolute;top:50%;left:0;width:100%;height:72px;margin:-36px 0 0;opacity:0;pointer-events:none}
-[data-st-bild] input:focus-visible~[data-st-griff]{border-radius:50%;outline:3px solid #F2EFEA;outline-offset:5px;box-shadow:0 0 0 5px #050506}
-/* größere Tippfläche: Knapp daneben zeigte sonst das Gegenteil */
-[data-st-marke]::before{content:"";position:absolute;inset:-10px -14px -18px}
-#stimmen blockquote{grid-area:satz;align-self:end;margin:28px 0 clamp(22px,3.4vh,36px);max-width:19ch;font-family:'Schibsted Grotesk',sans-serif;font-size:clamp(28px,3.3vw,54px);line-height:1.12;letter-spacing:-.015em;text-wrap:balance}
-[data-st-damals]{font-weight:400;opacity:calc(.55 + var(--vx)*.0055)}
-[data-st-heute]{font-weight:800;opacity:calc(1.32 - var(--vx)*.0077)}
-/* gezeigt wird, wer unten gewählt ist. Zwei getrennte Regeln: :has für den Fall ohne Skript,
-   data-wer für ältere Browser ohne :has (eine gemeinsame Liste würden sie ganz verwerfen) */
-#stimmen [data-st]{visibility:hidden;opacity:0;transition:opacity .4s,visibility 0s .4s}
-#stimmen:has([data-st-wahl] [value="0"]:checked) [data-st="0"],#stimmen:has([data-st-wahl] [value="1"]:checked) [data-st="1"],#stimmen:has([data-st-wahl] [value="2"]:checked) [data-st="2"]{visibility:visible;opacity:1;transition:opacity .4s,visibility 0s}
-#stimmen[data-wer="0"] [data-st="0"],#stimmen[data-wer="1"] [data-st="1"],#stimmen[data-wer="2"] [data-st="2"]{visibility:visible;opacity:1;transition:opacity .4s,visibility 0s}
-[data-st-wahl]{grid-area:wahl;display:grid;grid-template-columns:repeat(3,1fr);max-width:560px;margin:0 0 clamp(28px,4vh,44px);padding:0;border:0;min-width:0}
-[data-st-wahl] label{position:relative;display:flex;min-height:52px;cursor:pointer;-webkit-tap-highlight-color:transparent}
-[data-st-wahl] input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-[data-st-wahl] span{width:100%;padding:16px 0;white-space:nowrap;font-family:'Schibsted Grotesk',sans-serif;font-size:16px;color:#D6D3CE;box-shadow:inset 0 2px 0 rgba(255,255,255,.35);transition:color .2s,box-shadow .3s}
-[data-st-wahl] input:checked+span{color:#fff;font-weight:700;box-shadow:inset 0 4px 0 #E10600}
-[data-st-wahl] input:focus-visible+span{outline:2px solid #F2EFEA;outline-offset:-2px}
-/* ohne Skript lässt sich nichts ziehen: halb und halb, ohne Griff */
-#stimmen:not([data-bereit]) :is([data-st-griff],[data-st-bild] input){display:none}
-#stimmen:not([data-bereit]) [data-st-bild]{cursor:auto}
-@media (prefers-reduced-motion:no-preference){#stimmen[data-bereit]{transition:--vx .45s cubic-bezier(.3,0,.2,1)}#stimmen[data-rollt]{transition-duration:1.7s}#stimmen[data-zieht]{transition:none}}
-@media (prefers-reduced-motion:reduce){#stimmen [data-st]{transition:none!important}}
-@media (max-width:900px) and (min-aspect-ratio:1/1),(max-height:500px){
-  [data-st-buehne]{min-height:360px}#stimmen h2{margin-top:76px;font-size:34px;max-width:none}[data-muster]{margin-top:8px;font-size:12px}
-  #stimmen blockquote{margin:12px 0 10px;font-size:22px;max-width:26ch}[data-st-wahl]{margin-bottom:10px}[data-st-wahl] span{font-size:13px}[data-st-marke]{top:76px;font-size:14px}
-}
-/* Handy hoch: ein Bildschirm. Das Bild steht frei und in ganzer Breite, der Satz ruhig darunter */
-@media (max-width:900px) and (max-aspect-ratio:1/1){
-  #stimmen [data-lang]{display:none}
-  [data-st-buehne]{grid-template:"titel" auto "bild" minmax(200px,1fr) "satz" auto "wahl" auto "muster" auto/minmax(0,1fr);min-height:calc(100vh - 56px);padding:0 18px}
-  #stimmen h2{margin:82px 0 12px;max-width:none;font-size:clamp(30px,calc((100vw - 36px)*.115),72px);line-height:1!important}
-  [data-st-bild]{margin:0 -18px}
-  [data-st-marke]{top:14px}
-  #stimmen blockquote{margin:16px 0 8px;max-width:none;min-height:3.36em;display:grid;align-content:start;font-size:clamp(22px,6.3vw,40px);line-height:1.14}
-  [data-st-wahl]{max-width:none;margin-bottom:0}[data-st-wahl] span{font-size:15px}
-  [data-muster]{margin:0 0 14px;padding:5px 9px;font-size:12px}
-}
-/* svh steht extra: Mit env() darin verwirft ein alter Browser sonst auch die vh-Zeile */
-@supports (height:100svh){@media (max-width:900px) and (max-aspect-ratio:1/1){[data-st-buehne]{min-height:calc(100svh - 56px - env(safe-area-inset-bottom,0px))}}}
-@media (max-width:359px){[data-st-wahl] span{font-size:13.5px}}
-/* kleine iPhones: etwas weniger Bild, damit Satz und Namen mit draufpassen */
-@media (max-width:600px) and (orientation:portrait) and (max-height:620px){
-  [data-st-buehne]{grid-template-rows:auto minmax(190px,1fr) auto auto auto}
-  #stimmen h2{margin-top:76px;margin-bottom:8px}#stimmen blockquote{margin:12px 0 4px;font-size:21px}
 }
 </style><style>body::after{content:"Testversion";position:fixed;z-index:86;left:12px;bottom:12px;padding:4px 9px;border:1px solid rgba(242,239,234,.45);background:#050506;color:#F2EFEA;font:500 12px/1.3 'IBM Plex Mono',monospace;pointer-events:none}@media (max-width:900px){body::after{left:50%;bottom:auto;top:calc(21px + env(safe-area-inset-top,0px));transform:translateX(-50%)}}</style></head>
 <body>
@@ -909,15 +957,15 @@ body[data-sub] #ausstattung>div[style*="max-width:1500px"],#loslegen>div[style*=
     </div>
     <div data-hero-scrim style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,6,.5) 0%,rgba(5,5,6,.05) 40%,rgba(5,5,6,.15) 65%,rgba(5,5,6,.9) 100%);opacity:.5"></div>
     <div data-red style="position:absolute;left:0;top:0;height:100%;width:46%;background:#E10600;color:#050506;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(90px,12vh,140px) clamp(18px,4vw,64px) clamp(28px,4vh,44px);box-shadow:24px 0 80px rgba(0,0,0,.45)">
-      <div style="display:flex;align-items:center;gap:14px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.26em;color:#050506;animation:hs-in .9s cubic-bezier(.16,1,.3,1) 2.35s both"><span style="display:block;width:28px;height:1px;background:#050506"></span>BRILON — SEIT 2001</div>
+      
       <h1 style="margin:clamp(18px,2.4vw,30px) 0 0;font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:clamp(48px,7.2vw,150px);line-height:.84;text-transform:uppercase;color:#050506">
-        <span style="display:block;overflow:hidden"><span style="display:block;animation:hs-rise 1.1s cubic-bezier(.16,1,.3,1) 2.4s both">Kein Studio.</span></span>
-        <span style="display:block;overflow:hidden"><span style="display:block;animation:hs-rise 1.1s cubic-bezier(.16,1,.3,1) 2.55s both">Ein Center.</span></span>
+        <span data-hero-name style="display:block;overflow:hidden"><span style="display:block;animation:hs-rise 1.1s cubic-bezier(.16,1,.3,1) 2.4s both">HSK Performance Center.</span></span><span style="display:block;overflow:hidden"><span style="display:block;animation:hs-rise 1.1s cubic-bezier(.16,1,.3,1) 2.5s both">Dein Studio</span></span>
+        <span style="display:block;overflow:hidden"><span style="display:block;animation:hs-rise 1.1s cubic-bezier(.16,1,.3,1) 2.62s both">in Brilon.</span></span>
       </h1>
-      <p style="margin:clamp(22px,3vw,40px) 0 0;max-width:42ch;font-size:clamp(15px,1.15vw,18px);line-height:1.65;color:#2A0300;text-wrap:pretty;animation:hs-in 1s cubic-bezier(.16,1,.3,1) 2.8s both">Ob erster Tag oder zehntes Jahr: Hier bekommst du echte Betreuung, einen Plan, der zu dir passt, und die Zeit, die du brauchst.</p>
+      <p style="margin:clamp(22px,3vw,40px) 0 0;max-width:42ch;font-size:clamp(15px,1.15vw,18px);line-height:1.65;color:#2A0300;text-wrap:pretty;animation:hs-in 1s cubic-bezier(.16,1,.3,1) 2.8s both">Ob erster Tag oder zehntes Jahr: Hier bekommst du echte Betreuung<span data-hide-m>, einen Plan, der zu dir passt, und die Zeit, die du brauchst</span>.</p>
       <div data-red-cta style="display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:clamp(26px,3.4vw,44px);animation:hs-in 1s cubic-bezier(.16,1,.3,1) 2.95s both">
         <a href="mitglied-werden.html" style="display:inline-flex;align-items:center;gap:12px;background:#050506;color:#F2EFEA;padding:17px 28px;font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;transition:background .3s,color .3s" data-hh="h2" data-grund="schwarz" data-fuell="hell">Probetraining <span aria-hidden="true">→</span></a>
-        <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.22em;color:#050506">TÄGLICH 06 — 24 UHR</span>
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.22em;color:#050506">TÄGLICH 06:00–00:00 UHR</span>
       </div>
       <div data-red-facts style="display:flex;justify-content:space-between;gap:16px;margin-top:clamp(30px,5vh,56px);padding-top:16px;border-top:1px solid rgba(0,0,0,.3);font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.22em;color:#3A0400;animation:hs-in 1s cubic-bezier(.16,1,.3,1) 3.05s both"><span>STRACKESTRASSE 22</span><span>59929 BRILON</span><span data-hide-m>HOCHSAUERLANDKREIS</span></div>
     </div>
@@ -954,14 +1002,23 @@ body[data-sub] #ausstattung>div[style*="max-width:1500px"],#loslegen>div[style*=
     <div data-st-text>
       <div data-st-label style="animation:hs-in .9s cubic-bezier(.16,1,.3,1) both;animation-timeline:view();animation-range:entry 0% cover 18%"><span></span>02 — HALTUNG</div>
       <h2 style="animation:hs-rise 1s cubic-bezier(.16,1,.3,1) both;animation-timeline:view();animation-range:entry 4% cover 32%">Gut aufgehoben. <span>Ab Tag eins.</span></h2>
-      <p>Kein Massenbetrieb, keine schrägen Blicke. Hier trainieren Menschen, die gerade erst anfangen, neben Menschen, die das seit Jahren machen. Inhaber Steve Brenke ist seit 2001 Trainer und berät dich persönlich, auf Wunsch auch im Personal Training.</p>
-      <ul data-st-zahlen>
+      <p>Kein Massenbetrieb, keine schrägen Blicke. <span data-hide-m>Hier trainieren Menschen, die gerade erst anfangen, neben Menschen, die das seit Jahren machen. </span>Inhaber Steve Brenke ist seit 2001 Trainer und berät dich persönlich<span data-hide-m>, auf Wunsch auch im Personal Training</span>.</p>
+      <ul data-st-zahlen data-hide-m>
         <li><strong>2001</strong><span>Trainer seit</span></li>
         <li><strong>06–24</strong><span>Täglich</span></li>
-        <li><strong>5<i>,</i>0</strong><span>Google</span></li>
       </ul>
       <a data-mehr href="coaching.html">Steve und das Coaching <span aria-hidden="true">→</span></a>
     </div>
+  </div>
+  <div data-stimmen>
+    <div data-stimmen-kopf>
+      <p><strong>5<i>,</i>0</strong><svg viewBox="0 0 108 20" aria-hidden="true"><path transform="translate(0)" d="M10 0l3 6.6 7 .8-5.2 4.9 1.4 7.1L10 15.9l-6.2 3.5 1.4-7.1L0 7.4l7-.8z"/><path transform="translate(22)" d="M10 0l3 6.6 7 .8-5.2 4.9 1.4 7.1L10 15.9l-6.2 3.5 1.4-7.1L0 7.4l7-.8z"/><path transform="translate(44)" d="M10 0l3 6.6 7 .8-5.2 4.9 1.4 7.1L10 15.9l-6.2 3.5 1.4-7.1L0 7.4l7-.8z"/><path transform="translate(66)" d="M10 0l3 6.6 7 .8-5.2 4.9 1.4 7.1L10 15.9l-6.2 3.5 1.4-7.1L0 7.4l7-.8z"/><path transform="translate(88)" d="M10 0l3 6.6 7 .8-5.2 4.9 1.4 7.1L10 15.9l-6.2 3.5 1.4-7.1L0 7.4l7-.8z"/></svg><span data-sr> von 5 Sternen</span></p>
+      <a href="https://www.google.com/maps?cid=14872466330366572208" target="_blank" rel="noopener noreferrer">185 Bewertungen bei Google <span aria-hidden="true">↗</span></a>
+    </div>
+    <ul data-stimmen-liste>
+      <li><blockquote>„Ich hätte nie gedacht, dass ich mal freiwillig und sogar gerne ins Fitnessstudio gehe!“</blockquote><cite>M. K.</cite></li>
+    </ul>
+    <p data-stimmen-hinweis>Auswahl aus den Google-Rezensionen, Stand Dezember 2026. Die Rezensionen werden nicht überprüft.</p>
   </div>
 <div data-marquee style="margin-top:clamp(80px,10vw,150px);background:#E10600;color:#050506;overflow:hidden;padding:clamp(16px,1.8vw,24px) 0">
     <div style="display:flex;width:max-content;animation:hs-mq 34s linear infinite;font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:800;font-size:clamp(28px,3.4vw,52px);text-transform:uppercase;line-height:1;white-space:nowrap">
@@ -976,9 +1033,8 @@ body[data-sub] #ausstattung>div[style*="max-width:1500px"],#loslegen>div[style*=
     <div data-di-nacht aria-hidden="true"><img loading="lazy" decoding="async" src="assets/test/halle-nacht.jpg" alt=""></div>
     <div data-di-licht aria-hidden="true"><picture><source media="(max-width: 600px) and (orientation: portrait)" srcset="assets/gal-hall-720.jpg 720w, assets/gal-hall.jpg 1600w" sizes="100vw"><img loading="lazy" decoding="async" src="assets/halle-racks.jpg" srcset="assets/halle-racks-720.jpg 720w, assets/halle-racks.jpg 1800w" sizes="(max-width: 900px) 50vw, 100vw" alt=""></picture></div>
     <h2>Derselbe Dienstag <span data-di-wann><span data-s="0">wie immer.</span><span data-s="1">4 Wochen später.</span><span data-s="2">12 Wochen später.</span><span data-s="3">ein Jahr später.</span></span></h2>
-    <p data-di-ehrlich><span data-lang>Angenommen, zwei Trainings pro Woche kommen dazu. Die Geschichte ist ausgedacht und kein Versprechen: Was sich wann ändert, ist bei jedem anders.</span><span data-kurz>Angenommen: ab jetzt zweimal Training pro Woche.</span></p>
+    <p data-di-ehrlich><span data-lang>Angenommen, zwei Trainings pro Woche kommen dazu. Die Geschichte ist ausgedacht und kein Versprechen: Was sich wann ändert, ist bei jedem anders.</span><span data-kurz>Angenommen: ab heute zweimal Training pro Woche. Ausgedacht, kein Versprechen.</span></p>
     <fieldset data-di-stopps><legend data-sr>Zeitpunkt</legend><label><input type="radio" name="di-wann" value="0" checked><span>Heute</span></label><label><input type="radio" name="di-wann" value="1"><span>4 Wochen</span></label><label><input type="radio" name="di-wann" value="2"><span>12 Wochen</span></label><label><input type="radio" name="di-wann" value="3"><span>1 Jahr</span></label></fieldset>
-    <p data-di-klein data-kurz>Ausgedacht, kein Versprechen</p>
     <ol data-di-tag>
       <li style="--i:0"><time>06:40</time><div data-di-satzfeld><p data-s="0">Snooze. <span>Und noch mal Snooze.</span></p><p data-s="1">Snooze. <span>Stimmt, heute Training.</span></p><p data-s="2">Wecker. <span>Einmal reicht.</span></p><p data-s="3">Wecker nervt. <span>Tasche ist gepackt.</span></p></div></li>
       <li style="--i:1"><time>08:10</time><div data-di-satzfeld><p data-s="0">Zweiter Stock. <span>Natürlich Aufzug.</span></p><p data-s="1">Treppe statt Aufzug. <span>Freiwillig.</span></p><p data-s="2">Zweiter Stock. <span>Fühlt sich kürzer an.</span></p><p data-s="3">Aufzug kaputt? <span>Nicht bemerkt.</span></p></div></li>
@@ -999,27 +1055,6 @@ body[data-sub] #ausstattung>div[style*="max-width:1500px"],#loslegen>div[style*=
   </div>
 </section>
 
-<section id="stimmen" data-screen-label="Mitglieder">
-  <div data-st-buehne>
-    <h2>Alle waren mal neu.</h2>
-    <p data-muster>Muster: Sätze und Alter sind ausgedacht, die Bilder sind Platzhalter.<span data-lang> Hier kommen zwei echte Fotos je Mitglied hin.</span></p>
-    <div data-st-bild>
-      <div data-st="0"><img src="assets/test/paar-1-n.jpg" alt="" loading="lazy" decoding="async" style="object-position:43% 50%"><img data-st-v src="assets/test/paar-1-v.jpg" alt="" loading="lazy" decoding="async" style="object-position:43% 50%"></div>
-      <div data-st="1"><img src="assets/test/paar-2-n.jpg" alt="" loading="lazy" decoding="async"><img data-st-v src="assets/test/paar-2-v.jpg" alt="" loading="lazy" decoding="async"></div>
-      <div data-st="2"><img src="assets/test/paar-3-n.jpg" alt="" loading="lazy" decoding="async"><img data-st-v src="assets/test/paar-3-v.jpg" alt="" loading="lazy" decoding="async"></div>
-      <b data-st-marke="v">Vorher</b><b data-st-marke="n">Nachher</b>
-      <input type="range" min="0" max="100" value="50" step="5" aria-label="Zwischen Vorher und Nachher schieben">
-      <div data-st-linie aria-hidden="true"></div>
-      <div data-st-griff aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#F2EFEA"/><circle cx="32" cy="32" r="29" fill="#E10600"/><circle cx="32" cy="32" r="24.5" fill="none" stroke="#8a0400" stroke-width="1.5"/><g fill="none" stroke="#050506" stroke-width="5" stroke-linecap="round"><path d="M24.6 14.8a18.7 18.7 0 0 1 14.8 0"/><path d="M24.6 14.8a18.7 18.7 0 0 1 14.8 0" transform="rotate(120 32 32)"/><path d="M24.6 14.8a18.7 18.7 0 0 1 14.8 0" transform="rotate(240 32 32)"/></g><circle cx="32" cy="32" r="8" fill="#C9C9CE"/><circle cx="32" cy="32" r="4.5" fill="#050506"/></svg></div>
-    </div>
-    <blockquote data-st="0"><span data-st-damals>„Ich hab mich nicht getraut, was anzufassen.</span> <span data-st-heute>Heute pack ich einfach zu.“</span></blockquote>
-    <blockquote data-st="1"><span data-st-damals>„Die Getränkekisten hat immer mein Sohn getragen.</span> <span data-st-heute>Heute trag ich sie.“</span></blockquote>
-    <blockquote data-st="2"><span data-st-damals>„An der Tür wär ich fast wieder umgedreht.</span> <span data-st-heute>Heute geh ich als Letzte.“</span></blockquote>
-    <fieldset data-st-wahl><legend data-sr>Mitglied auswählen</legend><label><input type="radio" name="st-wer" value="0" checked><span>Vorname, 41</span></label><label><input type="radio" name="st-wer" value="1"><span>Vorname, 63</span></label><label><input type="radio" name="st-wer" value="2"><span>Vorname, 34</span></label></fieldset>
-    <p data-sr role="status" data-st-ansage></p>
-  </div>
-</section>
-
 <section id="einstieg" data-screen-label="Einstieg">
   <svg data-stift-vorlage width="0" height="0" aria-hidden="true" focusable="false"><defs><path id="stift-haken-1" d="M24 97l1 6 0 6 0 7 3 4 4 2 4 3 4 3 3 4 3 3 1 5 2 5 2 4 3 4 4 3 3 5 2 5 4 6 7 7 11 5 13-3 8-9 6-7 3-5-1-6 3-5 2-5 2-4 2-4 2-4 0-5 3-4 2-4-1-6 4-3 4-3 2-5 3-4 3-3 3-5 3-4 3-4 2-4 3-4 3-4 2-4 3-4 3-4 0-6 3-4 2-4 4-3 3-4 2-5 4-3 3-4 1-5 4-3 3-3 2-5 5-2 4-3 3-4 1-6 4-3 4-3 4-3 3-4 5-2 4-4 2-4 5-3 2-5 4-3 2-5 5-2 3-4 3-4 3-4 3-4 3-5 4-3 0-1-1 0-4 3-5 3-4 2-4 3-4 3-4 3-4 3-4 3-4 4-2 5-5 1-5 2-4 3-4 3-4 3-4 3-4 3-4 4-5 2-4 3-3 4-4 4-4 3-4 4-3 3-5 3-4 4-3 4-3 4-4 4-3 4-4 3-3 4-4 4-3 4-2 6-3 3-3 4-2 5-2 5-3 4-3 4-3 4-3 4-2 5-2 5-3 4-2 5-2 5-2 5-3 4-2 5-3 5-1 5-2 5-2 5-2 4-2 4-1 4 1 2 2 0 2-3 4-2 0-1-1-3-2-3-4-3-2-5-3-4-2-5-2-5-3-4-4-4-4-4-4-4-3-4-2-5-3-4-7-1-6-1-6-2-4-2-3 3-5 2zM171 28l9-12 10-11 11-11 11-10 12-10 11-9 12-9-11 10-11 10-11 10-11 10-11 10-11 11-10 11zM247-45l3-3 4-4 3-3 4-4 4-3 4-3 4-3-4 4-3 4-4 3-3 3-4 3-4 4-4 3zM144 82l6-14 9-12 9-12 8-12 9-11 10-11 1 0-9 12-8 12-9 12-7 13-8 13-10 11zM119 107l4-9 5-8 6-8 5-9 6-8 1 1-5 8-6 9-5 8-5 9-6 8zM125 94l12-22 14-21 15-21 16-19 19-17 19-16-18 17-18 18-16 19-15 20-13 21-15 21zM219-15l7-7 8-7 7-7 7-7 8-7 7-7 7-7 1 1-7 7-7 8-7 7-7 7-8 7-7 6-8 6zM78 156l7 6 7 3 4-8 5-8 3-10 4-9 4-9 4-9 2 1-4 9-4 9-2 10-5 9-3 9-7 9-10-3-6-9z"/><path id="stift-haken-2" d="M9 118l2 6 2 5 2 6 4 3 3 3 5 2 3 4 2 4 3 3 3 3 3 3 2 4 4 4 3 4 4 4 4 5 5 5 7 8 13 2 12-6 6-9 7-5 4-6 2-6 3-4 3-5 0-5 3-5 1-5 1-4 2-5 1-4 2-4 2-4 2-5 1-4 4-4 1-5 2-4 3-5 2-4 1-5 0-5 5-4 3-3 1-5 2-4 2-5 2-5 3-3 3-4 2-5 4-3 2-4 3-4 2-4 4-4 2-4 3-5 2-4 3-4 3-4 3-4 4-3 3-4 2-5 4-3 3-4 4-4 3-3 3-4 3-4 4-4 2-4 3-5 2-4 0-2-1-1-1 1-4 3-3 4-4 3-4 3-4 3-2 5-5 2-5 2-2 6-5 2-3 3-4 4-3 4-4 3-4 3-4 4-3 4-3 4-4 3-4 3-4 4-3 4-4 4-3 4-2 4-3 5-4 3-3 5-3 4-3 4-1 5-3 4-5 3-3 5-2 4-3 5-2 4-2 5-2 5-1 5-4 3-4 5 0 5-5 4-3 5-1 5-1 5-1 5-3 4-1 5-2 4-2 5-2 3-1 3 1 2 1-3 3-3 2 2 2-3-2-1-3-2-3-4-3-3-3-4-4-4-3-4-4-5-5-3-3-5-4-4-4-4-4-3-4-3-7 1-7 0-5-2-6 1-5 3-1 5zM95 156l1-4 2-5 1-5 2-5 2-4 2-5 2-4 2-5-1 5-2 5-1 5-2 4-2 5-2 5-2 4-2 5zM148 49l5-9 6-8 6-8 7-8 6-8 7-7 7-7 1 0-7 8-6 8-7 7-6 8-6 8-6 8-6 8zM106 167l4-10 3-10 3-9 3-10 4-9 3-8 1 0-4 9-2 9-3 10-3 9-4 9-5 10zM57 166l12 13 23 3 11-16 6-15 5-14 6-14 6-13 7-13 0 1-6 13-4 14-5 14-5 14-5 15-16 17-25-4-11-14zM91 182l13-16 5-15 5-14 5-14 6-13 7-13 7-13 7-13 1 0-7 13-7 14-6 13-5 13-6 14-4 14-7 15-13 15zM95 141l1-5 2-5 1-5 3-4 1-5 2-5 3-5 3-4 2-4 1 0-2 4-3 5-1 5-3 5-2 4-1 5-2 5-2 4-2 5z"/><path id="stift-haken-3" d="M35 78l-1 5-1 6 1 5 0 6 1 4 2 5 3 4 1 5 2 5 2 4 1 4 2 4 1 5 1 5 4 4-1 6 1 5 2 5 2 7 3 7 6 10 13 6 14-3 8-10 5-7 5-4 2-5 3-5 0-6 2-4 3-5 2-4 3-4 2-4 2-4 2-4 2-4 3-4 4-3 1-5 2-4 3-4 3-4 3-4 3-4 4-3 3-3 2-5 4-3 3-4 3-4 2-5 4-3 3-4 3-4 3-4 2-5 4-3 3-3 2-6 4-2 4-4 3-4 4-2 4-4 4-3 1-5 6-2 2-4 5-3 3-4 3-4 3-4 4-4 4-3 3-3 4-3 3-5 3-4 5-2 0-1-1 0 0 1-4 2-2 5-6 1-4 3-3 4-6 1-3 4-5 2-5 2-3 4-5 1-5 3-4 3-4 3-3 4-4 3-4 3-4 3-3 5-6 1-3 5-4 3-4 3-4 3-3 4-4 3-4 3-4 4-3 4-3 4-3 3-4 4-3 4-3 4-4 3-4 4-3 4-4 4-4 3-3 5-2 5-4 3-3 5-3 4-3 5 0 6-4 4-3 5-1 5-1 5-4 3-2 5-3 4-1 4-1 4 0 1 0-3 5-3 3 2-1 2 0-3-2-3-1-4-1-4-1-5 0-6-2-4-3-5-2-5-2-5-2-5-2-4-3-5-1-5-1-5-1-5-3-4-5-3-5-4-3-4-5-3-5 2-4 1zM248-14l3-4 4-3 11-10 4-3-3 4-11 10-3 4-4 2zM106 122l2-5 2-5 3-4 3-5 4-4 3-3 4-4-3 4-3 5-2 4-4 4-2 5-4 4-3 4zM219 13l6-8 15-13 15-13 8-7 7-7 1 1-8 7-7 7-14 14-15 13-8 6zM235-6l4-4 3-4 4-2 4-4 4-3 4-3 4-3 4-3 4-3-3 4-4 4-4 3-3 3-4 4-4 3-3 4-4 3-5 2zM165 57l8-12 12-10 10-11 11-10 12-10 12-8 1 0-11 10-11 11-11 10-11 10-10 11-12 10zM151 72l10-11 10-11 10-11 10-11 12-11 11-9 12-10 1 2-11 10-11 10-10 11-11 10-11 11-10 11-11 10z"/><path id="stift-link" d="M4 35l9 10 8 0 8-1 8-2 8-1 8 1 8-1 8-2 8 1 8 0 8-2 8 1 8 1 7-1 8-1 8 0 8-1 8 0 8 0 8 0 8-3 8 2 8 1 8-1 8 0 7 1 8-1 8 1 8 2 8-1 8 0 8 1 8 0 8-1 8 2 8 2 8-2 8 0 8 1 8-1 8 0 8-1 8 1 9-1 8 1 8 1 8 1 8-1 8-1 9 0 8-1 8 0 8 0 8-1 8-1 8-1 8-2 8 1 7 0 8 0 8-1 8-1 8 0 8-1 8-1 8-1 8 0 8-1 8 0 8-4 8 0 8-2 8 0 8-2 3-3-1-2 0-3-3-2-8-1-8 0-8-1-8 0-8 0-8-1-8-2-8-1-8 0-8-2-8 1-8 2-8 0-8 1-8 0-8 1-8-1-8 0-8-1-8 2-8-1-8 1-8 1-8 2-8 1-8-1-7-1-8 1-8 0-8 0-8 1-8-2-8 0-8 1-8-2-8 0-8 0-8-1-8-1-8 1-8-1-8 0-7 0-8-1-8-1-9 0-8 1-8 1-8 1-8-2-8 0-8 1-8-2-8-2-9 1-8 0-8 1-8 0-8 1-8 1-8-2-8 0-8 0-8 1-8 1-8 2-8 0-8 2-8 0-8 0-8 0-8 1-8 0-7 9-6 3 2 5-1 4zM564 20l8-2 8-1 8 1 0 1-8 2-8 1-8-1zM380 23l16-1 16-1 15-2 16 0 16-1 16-1 17-1 0 1-16 1-16 1-16 1-16 2-16 1-16 1-16 0zM492 24l8 0 8-1 8-1 8 0 8-1 8 0 8 0 8 0 8-1 8 0-8 2-8 0-8 1-8 1-8 0-8 0-8 1-8 0-8 0-8 0zM212 16l32 1 32 1 32 1 32 1 32 1 32 0 0 2-32 0-32 0-32-1-32-1-32-2-32-2zM372 34l8-1 8 0 8 0 8 0-8 1-8 1-8 0-8 0z"/></defs></svg>
   <div data-ein-inner>
@@ -1029,8 +1064,8 @@ body[data-sub] #ausstattung>div[style*="max-width:1500px"],#loslegen>div[style*=
       <div data-hantel data-marke aria-hidden="true"><svg data-zug="stange" viewBox="29 -32 1483 65" preserveAspectRatio="none" style="left:1.933%;top:43.333%;width:98.867%;height:13.542%" aria-hidden="true" focusable="false"><path d="M1500-17l-10-8-9 0-9 1-8 1-9 0-10 0-9-1-9-1-9 0-9 0-9 0-9 0-9 1-9 0-9 2-9 2-9-2-9 1-9 0-9 0-9 1-9 2-9-1-9 1-9-2-9 3-9 0-9 0-8 1-9 0-9-2-9 0-9 2-9 1-8 0-9-2-9 0-9 0-9 2-9 0-9-1-9 1-9-1-10 0-9-1-9 0-9 0-9 0-9-1-9 5-8-3-9-1-9 0-9-2-9-1-9-1-9 1-9-2-9 2-9-2-9 0-9 1-9 0-9-2-10-1-9 1-9-2-9 0-9 0-9 1-9-2-9 1-10 0-9 1-9 1-9 1-9 1-9 2-10-1-9 2-8 0-9 4-9-1-9 1-8 0-9 2-9-3-9 1-9 2-9-3-9 1-9 1-9 0-9-1-9 1-9 0-9-1-8 1-9 0-9 0-9-1-9 0-9 0-9-2-9 0-9 2-8-4-9-1-9 1-9-1-9 1-9 1-9-2-9 0-9-4-10 0-9 2-9 0-9 2-9-3-9 0-9 0-9 0-9 1-10 1-9-2-9 3-9-2-9 2-9 0-9 0-9 2-9-3-9 1-9 0-9 1-9-2-9 0-9 0-9 1-9 1-9 0-9 0-9 2-8-1-9 0-9 0-9-1-9 0-9-2-9 1-9-1-9 1-9 1-9 0-9 1-9-1-9 4-9-2-9 0-9 1-9 2-7 6-1 6 0 8 7 6 9 1 9 1 9 1 9 1 9 1 9 2 9 1 9-1 10 1 9 0 9 1 9-1 9 1 9 0 9 1 9 0 9-3 9 3 9-3 9 1 9-1 9-1 9 0 9 0 9 0 9-5 9 2 9 1 9-2 9 0 9 1 9-1 9-2 9 0 9 0 9-1 9 2 9-1 9 0 8 2 9 2 9 0 9-1 9 0 9 1 9-1 9 1 9-2 8 2 9 2 9 2 9 1 9-1 9 1 9 3 9 1 9 0 10 0 9-1 9 2 9-2 9 1 9-2 9 1 9 0 10 0 9-1 9 0 9-1 9 0 9-1 9 0 9-3 9 4 9 0 9 0 9-1 10 0 9-2 9-3 9 2 9 0 9-2 9-1 9-1 9 1 9 1 8 0 9-1 9 0 9-3 9-2 9 2 8 0 9 0 9 0 9 0 9-1 9-2 9 3 9 0 9-4 8 4 9 1 9 1 9 0 9 1 9-1 10 2 9-4 9 3 9 0 9-2 9 2 9 1 9 2 9 0 9-3 9 1 9 1 9 1 8 0 9 2 9-1 10 0 9-1 9 1 9 3 9 1 9 0 10 0 9-2 9-1 9-1 9 0 9 1 9 1 9-3 9 1 9 1 9 0 9-1 9 1 9-1 9-1 9-2 9 0 9-1 9 1 9-1 9-1 9-1 9 0 9-1 9-1 9-1 8-2 9 0 9-1 9 0 9 1 9-8 6-4 0-5-2-4zM1437 7l-26 3-27 2-27 2-27 1-27 1-27 0 0-1 27-1 27-1 27-3 27-2 26-2 27 0zM160 16l-18 0-18 1-19-2-18-1-18-1-18-2 0-1 18 2 18 1 19 1 18-1 18 2 18 1zM664 20l-18 0-19 2-18 0-18-1-18-1 0-2 18 0 18-1 18-1 19 2 18 0zM709 12l-9 1-9 1-9-1-9 0 0-1 9-1 9 0 9 0 9 0zM214-6l-18 1-18 1-18-1-18-1-18 0-18 0-18 0 0-2 18 0 18 0 18-1 18 0 18 0 18 1 17 0zM303-10l-9 0-9 0-9 1-9 0-9 1-9 0-9 1-9 0-9 0-9 0 9-1 9-1 9-1 9 0 9 0 9-1 9-1 9 1 9 0 9 0zM763 11l-18 2-18 1-18 1-18 1-18-1-18 1-19-1-18 0 0-1 18-1 19-1 18 0 18-2 18 0 18 0 18-1 18 0zM403 5l-9 1-9 0-9 1-9 0-9 0-9-1-9 0-9 0 0-1 9-1 9 0 9-2 9 0 9-1 9 2 9 0 9 1zM1032 5l-9 0-9 0-9-1-9 0-9-1-9-1-9 0-9-1 0-1 9 1 9 0 9 1 9 0 9 1 9 0 9 1 9 1zM385 2l-9 1-9 0-9 0-9 0-9 0 0-1 9 0 9-1 9 0 9 0 9 1zM151 16l-18 1-18 0-19-1-18-2-18-2 0-1 18 1 18 1 19 0 18 1 18 1zM943-12l-10 0-9 0-9 1-9-1-9-1-9-1 0-1 9 0 9-1 9 0 9 1 10 0 9 2zM465 12l-9 1-9 0-9-1-9 0-9-1-9-1 0-1 9-1 9 0 9 0 9 0 9 1 9 2zM403-12l-27 2-28 0-27 1-27 0-27 1-27-1 27-1 27 0 27-1 27-1 27-1 28 1zM555 12l-9 2-9-1-9-1-9-1-9-2 0-1 9 0 9 0 9 0 9 0 9 3zM691 12l-18 1-18 0-19 1-18 0-18 0-18-1 0-1 18 0 18 0 18 0 18 0 19-1 18 0z"/></svg><svg data-zug="ring" viewBox="482 -78 55 160" preserveAspectRatio="none" style="left:32.133%;top:33.75%;width:3.667%;height:33.333%" aria-hidden="true" focusable="false"><path d="M501-67l-7 6-4 7-1 6 0 8-1 7 0 8 0 8 2 8-1 7 2 8 0 7 0 6 1 6 0 7 1 6 1 6 0 7 0 7 3 7 5 9 7-2 7 4 6-8 3-7 4-7 1-7 1-8 0-7-1-8-3-8 2-7-1-7 1-7 0-6-1-6 0-6-1-7 2-6 1-7 1-7-3-7-6-8-3-6-6 0-5-1zM500 12l2 6 1 7 0 7 0 6 0 7-1 7 0 7 0-7-1-7 0-7-1-6 0-7-1-6 0-7z"/></svg><svg data-zug="scheibe" data-scheibe="1" viewBox="347 -224 104 456" preserveAspectRatio="none" style="left:23.133%;top:3.333%;width:6.933%;height:95%" aria-hidden="true" focusable="false"><path d="M378-206l-18 9-6 9 2 9 2 9-1 9 1 9 1 9-2 9-2 9 5 9-3 9-4 9 2 9-2 10 2 9-1 10 1 9-2 9 0 10 2 9 4 8-2 9-2 9 3 8-1 8 2 8 1 9 4 8-5 9 0 9 3 9-5 9-3 10-1 9 1 11 2 10 0 9 0 10 2 9-3 10 2 9 2 8-1 8 1 9 5 8 18 26 19-8 20-5 16-15 3-9 1-10 1-9-3-10-1-9-2-8-1-9 1-8 0-8-1-8 1-8 0-8-2-9 5-8 1-9 0-9 0-10 0-9 2-10 1-10 1-9-2-10-1-10 3-9 1-9-6-9 3-9-2-8 1-9-1-8 2-9-3-9 3-8 0-9 1-9 0-9 0-9-1-10-1-9-1-9 0-8 3-9 1-9-1-9-21-9-9-12-12-2-12 1zM410 136l2 8 0 9 0 9 0 10 0 9-1 9-1-9 0-9-1-9 0-9 0-9 1-9zM402 127l1 9 1 9 0 9 0 9 0 9 0 9 0 9-1 0-1-9 0-9-1-9 0-9-1-9 0-9 1-9zM380 128l3 9 2 9 1 9 0 9-1 9 0 9 0 9-2 0 0-9-2-8-2-9-2-9 0-9 0-9 2-10zM381-15l2 17 1 18-1 17-1 17-2 18-1 0 1-18 1-17 0-17-1-18 0-17zM374 119l2 10 0 9 1 9 1 9 1 9 1 9 0 8 0 9-2-9 0-8-2-9-1-9-1-9-1-9-1-9 1-10zM376 72l-1 19-1 19 1 19 1 18 3 18 2 17-1 0-3-17-3-18-3-18-1-19 2-20 3-18zM417 110l1 8 1 8 2 9 1 9 0 9 0 9-1 9 1 9-1 10-1 0-1-10-1-9-2-9-1-9-1-9 0-9 2-8-1-9 1-8zM388 155l1 9 2 9 0 9 0 9-1-9-2-9 0-9-1-9zM415-160l2 9-1 9 2 9-1 9 0 9-1 9-1 9-2 9-1 0-1-9 0-9 0-9 0-9-1-9 2-9-1-9 2-9zM414 38l-1 19 0 18-3 17-1 18 1 17 1 17 0 18 1 19-2 0-1-18-3-18-1-18 0-17 0-18 1-18 4-17 3-19zM428-97l0 9 1 9 0 9 1 8-1 9 0 9 0 9 0 9-1 9-1 0-1-9-1-9-2-9 0-9 0-9 1-8 0-9 2-9 1-9zM375-61l2 28 2 27 1 26 0 25-2 27-1 28 0 28-1 1-1-29 0-28 0-27 1-26-1-25-2-27 1-28zM422-17l1 28-1 28-1 28 0 26 0 25 1 26-1 27-1 0-1-27-1-26-1-25 0-27 2-27 2-28 0-28zM417-142l3 9-1 9 0 9-1 9-1 9 0 9-2 0-2-9-1-9 0-9-1-9 0-9 3-9zM399 136l1 9 1 9 1 9 1 9-1 9 0 9-1 0-1-9-1-9-1-9 0-9 0-9-1-9zM420 84l0 9 0 8 0 9 0 8 0 8 1 9 0 9-2-9-1-8-1-9 1-8-1-9 1-8 1-9z"/></svg><svg data-zug="scheibe" data-scheibe="2" viewBox="228 -178 107 362" preserveAspectRatio="none" style="left:15.2%;top:12.917%;width:7.133%;height:75.417%" aria-hidden="true" focusable="false"><path d="M261-159l-20 8-2 9 2 9 2 10-2 9-3 9 1 10 0 9 0 9-2 9 0 10 3 9 1 9-2 9 2 8-2 9 2 9 0 8 3 8-3 8 0 9-1 8-2 9 2 9-2 10 1 9 1 11-2 10-3 10-1 10 3 9 2 10 0 9 1 9 6 9 19 16 18 0 21 2 14-25 2-9-1-9 0-9-4-8 4-9 0-8-4-8 2-8 2-7-2-9 1-8 3-9 0-9 1-9 2-10-1-10 0-9 1-10 3-10 2-9-2-9-3-9 1-9 0-9-2-9-1-8-4-9 2-9 3-8-4-9 4-9 4-8 1-9-3-9-23-10-6-15-12 4-11-4zM294 93l3 9 1 8 2 9 0 9 0 9-1 9-1 0-2-9-2-9-2-9 0-8 0-9 1-9zM294 93l2 9 0 8 1 9 0 9 0 9 0 9-2-9-1-9-1-9-1-8-1-9 2-9zM297-14l1 9 1 9 0 9-2 10-1 9-2 9-1 9-2 8-2 0 0-9 2-9-1-9 2-9-1-9 1-9 2-9 1-9zM301-5l-1 18 0 19-2 18-3 18-1 17 1 17-1 0-1-17 1-17 0-18 3-18 2-19 1-18zM297 68l0 8 1 9 0 8 0 9 0 8 0 9-2-9-1-8-2-9 0-8 2-9 1-8zM300-68l1 26 2 28 1 28-3 27-3 27-1 25 1 26 2 27-2 0-3-27-2-26 0-25 0-27 2-28 2-27 1-28 0-26zM291 93l1 9 1 9 0 8 0 9 1 9 0 9-1 0-1-9-1-9 0-9-1-8-1-9 1-9zM297 59l0 9 1 9-2 8 2 8 0 9-1 8 2 9 0 9-1 9 1 9-2 0-1-9-2-9-1-9 0-8-3-9 0-9 1-8 0-9 2-8 2-9zM301 13l-1 19-3 18-1 18-1 17 0 17 1 17 0 18-1 0-3-18-2-17-1-17 1-18 4-17 3-18 3-19zM298 85l1 8 0 9 1 8 0 9 0 9 0 9 0 9-1 0-1-9-1-9 1-9-1-9 0-8 0-9 1-8zM295 119l4 9-1 9 0 9-1 0-3-9-2-9 1-9zM295 102l2 8 0 9 0 9 0 9 1 9-1 0-1-9-1-9-1-9-1-8 1-9zM274-113l0 27 0 27-1 27 1 27-1 26-2 27-2 0 2-27 0-26 0-27-1-27 1-27 2-27z"/></svg><svg data-zug="scheibe" data-scheibe="3" viewBox="117 -130 97 265" preserveAspectRatio="none" style="left:7.8%;top:22.917%;width:6.467%;height:55.208%" aria-hidden="true" focusable="false"><path d="M148-114l-21 8 0 9 0 9 3 10-2 10 0 10 3 10-6 11 1 10-1 9 0 8 5 8 3 7-3 6-1 7 1 8-2 9-2 9-1 11-2 11 0 12 1 11 1 10 2 10 21 11 21 9 21-7 14-25 0-8-3-8-2-6 0-7 1-7 0-7 1-8 2-9 2-10 2-11-2-11 0-11-2-10 5-10-3-9-2-8-4-8 1-7-5-8 5-9 4-8-2-9 0-8-15-11-8-10-11-2-10-1zM166 50l0 8 0 9 0 9 0 9 1 9-1 0-1-9-2-9-1-9 1-9 2-9zM172-32l3 18 2 19 0 19-3 18-2 17-2 17 1 17-1 0-2-17 0-17 3-18 1-18 2-18-1-19-2-18zM164 5l0 8 0 9-2 9-1 9-3 8-1 10-1 9-1 0 0-9 1-10 1-9 2-9 1-8 3-9 0-8z"/></svg></div>
     </div>
     <ol data-ein-plan>
-      <li><span aria-hidden="true">01</span><h3>Reinkommen</h3><p>Anrufen oder zu den <a href="#kontakt">Beratungszeiten<svg data-linkstrich viewBox="0 0 600 50" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#stift-link"/></svg></a> vorbeikommen. Wir führen dich herum.</p><i data-kasten data-marke aria-hidden="true"><svg data-zug="haken" viewBox="3 -78 280 280" aria-hidden="true" focusable="false"><use href="#stift-haken-1"/></svg></i></li>
-      <li><span aria-hidden="true">02</span><h3>Ausprobieren</h3><p>Eine Einheit zur Probe, in deinem Tempo und ohne Verpflichtung.</p><i data-kasten data-marke aria-hidden="true"><svg data-zug="haken" viewBox="3 -78 280 280" aria-hidden="true" focusable="false"><use href="#stift-haken-2"/></svg></i></li>
+      <li><span aria-hidden="true">01</span><h3>Reinkommen</h3><p>Anrufen oder zu den <a href="#kontakt">Beratungszeiten<svg data-linkstrich viewBox="0 0 600 50" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#stift-link"/></svg></a> vorbeikommen.<span data-hide-m> Wir führen dich herum.</span></p><i data-kasten data-marke aria-hidden="true"><svg data-zug="haken" viewBox="3 -78 280 280" aria-hidden="true" focusable="false"><use href="#stift-haken-1"/></svg></i></li>
+      <li><span aria-hidden="true">02</span><h3>Ausprobieren</h3><p>Eine Einheit zur Probe, <span data-hide-m>in deinem Tempo und </span>ohne Verpflichtung.</p><i data-kasten data-marke aria-hidden="true"><svg data-zug="haken" viewBox="3 -78 280 280" aria-hidden="true" focusable="false"><use href="#stift-haken-2"/></svg></i></li>
       <li><span aria-hidden="true">03</span><h3>Dranbleiben</h3><p>Persönliche Einweisung und ein Plan, der zu dir passt.</p><i data-kasten data-marke aria-hidden="true"><svg data-zug="haken" viewBox="3 -78 280 280" aria-hidden="true" focusable="false"><use href="#stift-haken-3"/></svg></i></li>
     </ol>
 
@@ -1043,7 +1078,7 @@ body[data-sub] #ausstattung>div[style*="max-width:1500px"],#loslegen>div[style*=
       <div data-ein-text>
         <div data-ein-label><span></span>FÜR FRAUEN</div>
         <h2>Stark <br>steht <span data-marke>dir.<svg data-zug="kreis" viewBox="-115 -546 970 683" style="left:-0.234em;top:calc(var(--grund) + -1.11em);width:1.972em;height:1.388em" aria-hidden="true" focusable="false"><mask id="stift-maske" maskUnits="userSpaceOnUse" x="-115" y="-546" width="970" height="683"><path d="M655 -444L622 -455L588 -464L554 -471L519 -476L484 -479L449 -480L414 -478L379 -477L344 -475L309 -473L274 -471L240 -467L205 -463L171 -457L137 -448L103 -438L71 -425L40 -409L10 -391L-17 -368L-41 -343L-60 -313L-73 -281L-81 -246L-84 -212L-85 -177L-83 -142L-79 -107L-72 -73L-59 -41L-41 -11L-19 16L8 38L39 56L71 70L104 82L138 91L172 98L207 102L242 104L277 106L312 107L347 107L382 106L417 105L452 103L486 100L521 95L555 89L590 82L623 73L656 62L688 48L719 31L747 10L772 -15L793 -43L809 -75L818 -108L824 -143L826 -178L826 -213L824 -248L819 -282L810 -316L798 -349L781 -379L759 -407L734 -431L706 -451L676 -469L645 -485L612 -497L578 -506L544 -512L509 -517L475 -520L440 -523L405 -523L370 -523L335 -522L300 -520L265 -518L230 -515L195 -511L188 -511" pathLength="1" fill="none" stroke="#fff" stroke-width="58"/></mask><path mask="url(#stift-maske)" d="M659-455l-4-8-5-7-7-3-7-3-7 0-7-2-7-3-8-1-8 0-6-5-7-2-7-1-7-2-7-2-8 1-7 0-7-3-7-1-7-1-7 0-7-1-8-1-7-1-7 1-7-1-8 0-7 0-7 0-8 0-7 0-7-1-8 2-7 2-7-3-7-1-7 0-7 2-7 0-7 1-7-1-7 1-7 1-7-2-7 3-7-2-7 0-7 0-7 4-7-1-7 3-7-2-7 2-7-2-7 0-8 0-7 1-6 3-7 0-8 1-7 0-7 2-7 3-7-2-7 1-7 2-7 1-7 3-7 1-7 2-8 1-7 1-7 1-7 1-7 3-7 3-7 1-7 3-7 2-6 2-7 2-6 5-7 2-7 2-6 4-7 2-7 4-7 3-6 3-7 3-6 5-6 3-6 4-7 4-5 6-6 4-5 5-6 4-5 6-7 3-6 4-6 5-5 5-6 5-5 6-5 6-5 6-6 5-4 7-4 7-4 7-5 6-2 8-4 6-3 8-2 7-3 7-2 8-1 7-3 8 0 7-1 8 0 7-3 7 1 8-1 7-1 8 0 7 1 8-2 7 1 7 0 7 2 7-1 8 1 7-1 7 4 7-3 8 2 7 1 7 0 8 2 7 1 8 1 7 2 8 3 7 0 8 4 7 3 7 3 7 3 7 3 7 2 8 6 5 4 7 5 5 5 7 4 7 4 7 7 4 5 6 6 6 6 5 6 5 7 5 5 6 7 4 6 4 8 3 6 4 6 4 8 1 6 5 7 2 9 0 6 5 6 4 7 2 7 2 7 1 8 1 6 3 8 1 6 3 8 1 7 3 7 1 7 2 7 2 7 2 8 0 7 2 7 0 8 1 7 0 7 1 8-1 7 1 7 2 7-1 7 3 7 0 7 2 7-2 7 2 7-1 7 1 7 1 7-3 7 3 7 0 7 0 7 0 7-1 8-1 7 0 7 0 7 1 7 0 7 1 7-1 7-1 7-2 7 2 7-2 8 0 7-1 7 2 7-1 7-1 7-2 7-1 7 0 8 0 7 0 7 0 7-2 7-2 7-1 7-2 7-1 7-3 7-1 7 1 7-2 7-2 7-2 7-1 7 0 7-1 7-1 7-2 7-3 7-3 8 0 6-5 7 0 7-2 7-1 7-4 6-4 7-3 7-2 6-3 7-4 6-4 6-3 6-5 7-2 7-4 5-6 6-4 5-5 7-4 5-5 5-5 6-5 5-5 7-4 6-5 4-6 6-5 4-6 4-6 6-6 4-7 5-5 4-7 4-7 3-7 3-7 4-6 1-8 2-8 3-7 0-7 2-7 1-8 3-7 1-7 0-8 1-7 1-7 2-7 2-8-1-7-2-7 1-8 1-7-2-7 2-7-1-8 1-7 0-7-1-8-3-7 0-7 0-7 0-8-2-7 0-8-1-7-1-8-2-7-3-7-3-7-1-7-2-8-3-7-3-7-4-7-2-7-3-7-4-7-3-7-5-6-4-7-5-6-6-5-4-7-6-4-4-7-6-5-7-4-5-6-7-4-5-5-6-5-6-4-7-3-7-3-7-3-4-7-7-3-7-2-5-6-6-4-8-2-6-4-7-1-7-3-7-3-6-4-7-4-7-2-7-2-7-3-7-3-8 0-7-2-7-1-7-1-7-3-7-1-7-2-8 0-7 1-7 0-7-1-7 0-7-1-7-2-7 0-7-2-8 1-7 0-7 0-7-1-7 0-7-1-8 2-7-1-7 0-7 1-7-1-7 1-7 0-7 1-7 0-7 2-7 1-7 1-8-1-7 1-7-2-6 3-8-1-7 0-7 1-6 2-7 0-7 1-8 0-7-1-7 3-7 1-6 1-7 1-7 1-7 1-7 2-7 1-7 1-7 1-7 1-7 3-7 0 0 1-1 2 0 1 2 0 7-1 7 2 7-2 7-1 7 1 7-1 7 2 7 1 7-1 7 0 7 0 7-1 7-1 6 0 7 1 7 0 7 0 7-2 7 1 7-1 7 3 7 1 7-1 7-2 7 4 7-1 7-1 7-1 7-1 7 2 7 0 7 0 7 2 6 1 7-1 7 2 7 1 7-1 7 1 6 1 7-1 7 1 7-1 6 6 7 1 7 1 7 0 7 0 7 2 7-1 6 3 7 0 6 3 7 1 7 0 6 4 6 2 6 3 6 1 6 3 7 0 6 1 7 2 5 4 6 3 7 2 6 2 6 2 7 1 5 6 6 2 5 4 6 2 7 3 5 4 5 3 6 4 5 4 5 4 3 6 5 5 5 3 6 3 4 5 4 5 4 4 4 5 5 5 4 5 2 6 4 5 4 5 3 5 2 6 5 5 3 5 1 7 3 5 3 6 2 6 1 6 6 5 0 7 2 6 1 6 1 7 3 6 0 7-2 7 1 6 3 7-1 6 2 7 1 7 0 6-2 7 0 7 0 7 2 6-2 7 2 7 0 7 0 6-1 7 0 6-1 7 1 7-1 6 0 7 0 6-2 7-1 6-3 6-1 7-3 5-1 7-2 6-3 6-1 6-2 6-2 7-6 3-4 5-4 6-4 5-4 5-4 5-3 6-4 5-6 4-5 4-5 4-6 3-6 4-5 4-6 3-5 4-5 4-6 4-6 1-6 3-6 3-6 4-7 1-6 2-7 0-6 4-7 0-6 2-6 4-7 1-6 3-7 1-5 4-7 0-7 3-6 1-7 2-6 2-7 0-7 1-7 1-7 1-6 4-7-2-7 1-7 3-7-1-6 5-7-2-7 0-7 0-7 0-6 1-7-1-7 2-7-1-7 3-7-3-7 0-6 3-7 0-7 1-7 2-7-1-7-2-7 2-7-1-7 0-7-1-6 1-7-1-7-1-7 1-7-1-7-1-7 2-7-2-7 1-6-1-7-1-7 0-7 1-7-1-7 0-7-1-7 2-7 0-7 0-7-1-6-1-7 0-7-1-6 0-7 1-6-4-7-1-7 0-6-2-6-2-7-2-7-1-6-1-7-2-6-2-7-1-6-3-6-2-6-3-6-2-7-1-6-4-6-3-6-3-5-5-6-2-5-4-6-3-6-3-6-2-5-3-5-4-5-4-6-2-4-5-4-5-3-5-4-5-4-4-3-6-5-4-3-5-3-5-3-6-3-5-5-5-3-6-2-5-3-6 0-6 0-7-5-5 1-7-3-5-2-6-1-7 0-6 1-7-3-6 1-7-2-6 0-7-1-7 1-7-2-6-1-7 0-7 0-7 1-6 1-7 1-6-2-7 1-6 0-7 0-6 1-7 1-6 2-7 1-6 1-6 1-6 2-7 1-6 1-6 3-6 3-6 3-5 3-5 2-7 3-5 4-5 4-6 5-4 5-5 3-5 4-5 5-5 4-6 7-2 6-3 5-4 3-7 7-2 5-4 6-3 6-3 7 0 7-3 5-4 6-3 6-2 6-4 6-2 7-2 7-1 6-2 7-1 6-2 6-5 7 2 6-4 6-2 7-4 6-1 6-3 8 2 7 0 6-2 7-1 6-2 7-1 7 0 7-1 6-1 7 0 7 0 7-1 7 0 7 0 6-1 7 0 7-2 7 0 7-1 7 0 7 0 7 0 7-1 7 0 7 1 6 0 7 0 7-2 7 0 7 0 7-1 7 0 7-1 7-2 7 1 7-2 7 2 7-1 7-2 7 2 6-1 7 0 7-1 6 0 7 1 7 2 7 0 6 0 7 1 7-1 6 2 7 1 7 1 7 0 7 0 6 2 7 0 6 5 7 0 7 2 6 0 7 0 7 2 6 2 6 1 6 3 6 4 6 3 7 0 10-5 7 0 8-3 3-6 2-6zM40-408l-5 4-5 5-7 3-6 4-5 4-6 3-6 4-5 5-6 4 0-1 5-4 5-5 5-5 6-4 6-4 5-4 5-5 7-2 7-3zM-78-218l1 14 0 13 1 14 0 14 0 14 1 14 1 13 1 14-1 0-1-13-2-14-1-14-1-14-2-14 0-14 0-13 2-14zM347 107l7-1 7 0 7-1 7 0 7 0 7 1-7 1-7 1-7 0-7 0-7 0-7-1zM199-456l-14 2-13 4-13 4-14 2-13 3-14 4-13 4 0-1 13-5 13-4 13-5 13-5 14-1 14-2 14-1zM342-520l-14 3-14 0-14 2-14 0-14 0-14-1 0-2 14-2 14-2 14-1 14 1 14-1 14 2zM726-432l-28-19-31-16-31-15-32-11-33-9-34-8-35-4 0-1 35 4 34 7 33 8 33 12 32 14 30 17 28 21zM-78-163l2 21 3 20 3 20 5 20 5 19 8 19 9 18 11 17-1 1-12-17-10-18-7-19-7-19-5-20-4-20-1-21 0-21zM23 41l14 4 12 7 12 7 12 6 13 6-1 2-13-6-12-6-13-5-13-5-11-9zM527 91l7-2 7-2 7-2 7-1 6 0 7-2 7-1 7-1 7-1 7-1 0 1-7 1-6 2-7 2-7 1-7 2-7 2-7 1-6 1-8 0-6 0zM419-519l-21 0-21 0-21 1-21 1-21 0-21 0-21 1 0-2 21-1 21-1 21-1 21 0 21 0 21-1 21 2zM583-475l-7-1-7-2-7-1-7-1-7-2-7-1-7-1-7-1-7-1 0-1 7 1 8 1 7 1 7 1 7 1 7 1 7 1 7 2 6 2zM164-453l-6 2-7 2-7 2-7 1-6 2-7 1-7 2-7 2 0-1 7-2 6-2 7-2 7-2 6-2 7-1 7-2 7-1zM85 73l20 6 20 4 21 4 20 6 20 4 21 2 21 2 0 2-21 0-21-2-21-4-21-2-20-6-20-7-19-8zM731-426l-6-4-6-4-6-4-5-3-6-4-6-4-5-4 6 3 6 3 6 4 6 4 5 3 6 5 5 4zM111 83l7 2 7 1 6 2 7 1 7 2 7 1 7 2 7 1-1 1-7-1-6-1-7-2-7 0-7-2-7-2-7-2-6-2zM720-435l-23-15-24-13-24-14-26-9-26-9-27-7-27-5 0-1 28 3 27 7 27 7 25 11 26 12 23 15 22 17zM279-517l-14 2-14 1-13 2-14 1-14 1-14 0 0-1 13-1 14-2 14-1 14-2 14-1 14 1zM642-478l-20-6-20-5-19-6-20-5-20-3-21-4 0-1 21 2 20 4 21 4 20 4 20 7 18 8zM558-510l-7-1-7 0-7-1-7-1-7-2-7-1 7 0 7 0 7 1 7 1 7 2 7 1zM791-361l-8-11-7-12-9-11-9-11-9-10 10 9 10 11 8 11 9 11 6 13zM286-518l-7 1-7 1-7 1-7 0-7 2-7-1-7 0-7 0 0-1 7-1 7-1 7-2 7 0 7-1 7 1 7-1 7 1zM602 73l13-4 13-5 13-5 13-4 13-5 12-5 13-5-12 7-12 6-13 5-13 6-13 3-14 4-13 3zM813-95l3-14 2-13 1-14 2-14 1-14 0-14 0-14 1-14 1 14 0 14 0 14 1 14-1 14-2 14-4 14-4 13zM781-379l-4-6-5-5-4-5-5-6-5-4-5-6-5-5-4-5-5-5-5-4 0-1 5 5 6 4 5 5 5 5 5 4 5 6 4 5 5 6 4 5 4 6zM-39-341l-7 12-7 12-6 12-5 13-5 13-4 13-3 13-3 14-2 0 2-14 3-14 3-14 3-13 6-13 7-12 8-12 9-11zM377-522l-14 1-14 0-14 1-14 1-14 0-14 0-14 1 0-1 14-1 14-1 14-1 14-1 14 0 14-1 14 1zM642-479l-6-2-7-3-7 0-6-3-6-3-7-2-6-2-7-3-6-1 0-1 7 1 7 1 6 2 7 2 7 2 6 1 6 4 7 3 6 3zM823-227l-2-13-2-14-1-14-3-14-2-13-3-14-4-13 1 0 5 13 4 13 3 14 2 14 3 13 1 14-1 14zM699-453l-30-17-31-16-33-11-34-8-34-6-35-5 0-1 35 4 35 5 34 9 33 11 31 16 29 18zM-80-232l0 7 0 7-2 7 0 7 0 6-1 7 0 7 0 7-1 0 0-7-1-7 0-7 0-7 0-7-1-7 1-7 3-6zM732 14l5-5 5-5 6-4 5-4 5-5 5-4 1 0-5 5-5 5-5 5-5 5-5 4-7 3zM687 45l6-4 5-4 6-4 6-2 7-4 6-3 0 1-5 4-6 4-6 4-6 3-6 3-7 3zM323-484l-21 2-21 2-21 1-21 2-21 3-21 3-1-2 21-4 21-3 21-2 21-2 22-1 21-1zM-81-156l3 21 1 21 4 20 4 20 7 20 9 18-1 1-9-19-7-19-7-20-3-21-3-21 0-21zM495-515l-14-1-14 0-14-1-13-1-14-1-14-1-14 0 0-1 14 0 14 0 14 1 14 0 14 1 13 2 14 2zM604-494l-20-5-20-4-21-3-20-4-21-3-21-2 0-1 21 2 21 3 21 2 20 3 20 5 20 6zM543-505l-28-4-27-1-28-4-27-1-28-2-28-1-28 0 0-1 28 0 28-1 28 0 27 3 28 2 28 4 27 5zM762-5l4-6 4-5 4-6 6-5 4-5 4-6 4-6 4-5 4-6 3-7 1 1-3 6-3 7-3 6-4 6-5 6-3 6-4 6-5 5-6 5-5 4zM816-268l-3-13-4-13-4-13-4-14-4-12-5-13-6-12 1-1 6 12 6 13 5 13 4 13 4 13 2 14 3 13zM328-518l-7 0-7 2-7 0-7 1-7-1-7 1-7-1-7 0-7 0 0-1 7-1 7 0 7-2 7 1 7-2 7 1 7 0 7 0 7 0zM111 81l28 7 27 5 27 4 28 3 28 2 28 2 0 1-28-1-28-2-28-1-28-5-27-5-27-8zM809-308l-8-20-9-18-9-18-11-18-12-16-13-16-15-14 1-1 15 14 14 15 13 17 10 17 11 18 8 19 5 20zM498-475l-7-1-7 0-7 0-7 0-7-1-7 0-7-1 7-1 7 0 7 0 7 0 7 1 7 1 7 1zM530-512l-21-2-21-2-21 0-20-3-21 0-21-1 0-2 21 0 21 1 21 1 20 2 21 2 21 3zM-58-56l4 5 3 6 4 6 4 6 2 6 3 6 4 6 3 5-1 1-4-6-3-5-5-5-4-6-2-6-3-6-4-6-2-7zM808-97l3-13 1-13 2-14 3-13 1-14 1-14 0-14 1 0 0 14 0 14-1 14-2 13-2 14-3 13-4 14z"/></svg></span></h2>
-        <p>Krafttraining ist keine Männersache, und du musst dafür nicht schon fit sein. Bei uns trainierst du so, wie es für dich passt: ohne schräge Blicke und ohne ungefragte Tipps.</p>
+        <p>Krafttraining ist keine Männersache, und du musst dafür nicht schon fit sein.<span data-hide-m> Bei uns trainierst du so, wie es für dich passt: ohne schräge Blicke und ohne ungefragte Tipps.</span></p>
         <div data-ein-cta>
           <a data-ein-knopf href="mitglied-werden.html?ziel=fragen">Unverbindlich fragen <span aria-hidden="true">→</span></a>
           <a href="neu-hier.html"><span data-strichtext>Alles für den Einstieg<svg data-linkstrich viewBox="0 0 600 50" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#stift-link"/></svg></span> <span aria-hidden="true">→</span></a>
@@ -1062,19 +1097,20 @@ body[data-sub] #ausstattung>div[style*="max-width:1500px"],#loslegen>div[style*=
         <div data-area-row="0" role="button" tabindex="0" aria-label="Bereich Kraft anzeigen" data-on-click="goArea" style="position:relative;display:grid;grid-template-columns:3ch minmax(0,1fr);gap:18px;padding:clamp(14px,2vh,22px) 0 clamp(14px,2vh,22px) 18px;border-top:1px solid rgba(255,255,255,.12);cursor:pointer">
           <span data-area-bar style="position:absolute;left:0;top:0;bottom:0;width:2px;background:#E10600;transform:scaleY(0);transform-origin:top;transition:transform .5s cubic-bezier(.16,1,.3,1)"></span>
           <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.2em;color:#9A9AA2;padding-top:.6em">01</span>
-          <div><div data-area-name style="font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:clamp(34px,3.6vw,64px);line-height:.9;text-transform:uppercase;color:#5A5A62;transition:color .4s ease">Kraft</div><p data-area-copy style="margin:0;max-width:44ch;font-size:15px;line-height:1.65;color:#C4C4CA;max-height:0;opacity:0;overflow:hidden;transition:max-height .6s cubic-bezier(.16,1,.3,1),opacity .5s ease,margin .5s ease">Geräte, Kabelzüge und freie Gewichte. Wir zeigen dir die Technik in Ruhe. Für mehr Kraft im Alltag.</p></div>
+          <div><div data-area-name style="font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:clamp(34px,3.6vw,64px);line-height:.9;text-transform:uppercase;color:#5A5A62;transition:color .4s ease">Kraft</div><p data-area-copy style="margin:0;max-width:44ch;font-size:15px;line-height:1.65;color:#C4C4CA;max-height:0;opacity:0;overflow:hidden;transition:max-height .6s cubic-bezier(.16,1,.3,1),opacity .5s ease,margin .5s ease">Geräte, Kabelzüge und freie Gewichte. <span data-hide-m>Wir zeigen dir die Technik in Ruhe. </span>Für mehr Kraft im Alltag.</p></div>
         </div>
         <div data-area-row="1" role="button" tabindex="0" aria-label="Bereich Athletik anzeigen" data-on-click="goArea" style="position:relative;display:grid;grid-template-columns:3ch minmax(0,1fr);gap:18px;padding:clamp(14px,2vh,22px) 0 clamp(14px,2vh,22px) 18px;border-top:1px solid rgba(255,255,255,.12);cursor:pointer">
           <span data-area-bar style="position:absolute;left:0;top:0;bottom:0;width:2px;background:#E10600;transform:scaleY(0);transform-origin:top;transition:transform .5s cubic-bezier(.16,1,.3,1)"></span>
           <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.2em;color:#9A9AA2;padding-top:.6em">02</span>
-          <div><div data-area-name style="font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:clamp(34px,3.6vw,64px);line-height:.9;text-transform:uppercase;color:#5A5A62;transition:color .4s ease">Athletik</div><p data-area-copy style="margin:0;max-width:44ch;font-size:15px;line-height:1.65;color:#C4C4CA;max-height:0;opacity:0;overflow:hidden;transition:max-height .6s cubic-bezier(.16,1,.3,1),opacity .5s ease,margin .5s ease">Eigene Sprintbahn, Kettlebells und viel freie Fläche. Für mehr Beweglichkeit, Stabilität und Koordination.</p></div>
+          <div><div data-area-name style="font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:clamp(34px,3.6vw,64px);line-height:.9;text-transform:uppercase;color:#5A5A62;transition:color .4s ease">Athletik</div><p data-area-copy style="margin:0;max-width:44ch;font-size:15px;line-height:1.65;color:#C4C4CA;max-height:0;opacity:0;overflow:hidden;transition:max-height .6s cubic-bezier(.16,1,.3,1),opacity .5s ease,margin .5s ease">Eigene Sprintbahn, Kettlebells und viel freie Fläche.<span data-hide-m> Für mehr Beweglichkeit, Stabilität und Koordination.</span></p></div>
         </div>
         <div data-area-row="2" role="button" tabindex="0" aria-label="Bereich Ausdauer anzeigen" data-on-click="goArea" style="position:relative;display:grid;grid-template-columns:3ch minmax(0,1fr);gap:18px;padding:clamp(14px,2vh,22px) 0 clamp(14px,2vh,22px) 18px;border-top:1px solid rgba(255,255,255,.12);cursor:pointer">
           <span data-area-bar style="position:absolute;left:0;top:0;bottom:0;width:2px;background:#E10600;transform:scaleY(0);transform-origin:top;transition:transform .5s cubic-bezier(.16,1,.3,1)"></span>
           <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.2em;color:#9A9AA2;padding-top:.6em">03</span>
-          <div><div data-area-name style="font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:clamp(34px,3.6vw,64px);line-height:.9;text-transform:uppercase;color:#5A5A62;transition:color .4s ease">Ausdauer</div><p data-area-copy style="margin:0;max-width:44ch;font-size:15px;line-height:1.65;color:#C4C4CA;max-height:0;opacity:0;overflow:hidden;transition:max-height .6s cubic-bezier(.16,1,.3,1),opacity .5s ease,margin .5s ease">Laufbänder, Rudergerät, Ski Erg und Air Bike. Zum Warmwerden, zum Abschalten oder für mehr Kondition.</p></div>
+          <div><div data-area-name style="font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:clamp(34px,3.6vw,64px);line-height:.9;text-transform:uppercase;color:#5A5A62;transition:color .4s ease">Ausdauer</div><p data-area-copy style="margin:0;max-width:44ch;font-size:15px;line-height:1.65;color:#C4C4CA;max-height:0;opacity:0;overflow:hidden;transition:max-height .6s cubic-bezier(.16,1,.3,1),opacity .5s ease,margin .5s ease">Laufbänder, Rudergerät, Ski Erg und Air Bike.<span data-hide-m> Zum Warmwerden, zum Abschalten oder für mehr Kondition.</span></p></div>
         </div>
       </div>
+      <a data-mehr data-nur-m href="training.html">Alle Bereiche und Geräte <span aria-hidden="true">→</span></a>
       <div data-areas-foot style="display:flex;justify-content:space-between;gap:16px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.22em;color:#9A9AA2"><span data-area-count>01 / 03</span><span data-hide-m>SCROLLEN ODER KLICKEN</span></div>
     </div>
     <div data-areas-stage style="position:relative;overflow:hidden;background:#0E0E11">
@@ -1130,7 +1166,7 @@ body[data-sub] #ausstattung>div[style*="max-width:1500px"],#loslegen>div[style*=
 
 <section id="preise" data-screen-label="05 Preise" style="position:relative;background:#E10600;color:#050506">
   <div data-st-preis>
-    <p>In jedem Modell steckt dasselbe: Trainingsplan, persönliche Einweisung, Getränke-Flatrate, Duschen und Parkplätze. Dazu kommt einmalig eine Gebühr von 129,00&nbsp;€, bis zu 100&nbsp;% Erstattung durch die gesetzliche Krankenkasse sind möglich.</p>
+    <p>In jedem Modell steckt dasselbe: Trainingsplan, persönliche Einweisung, Getränke-Flatrate, Duschen und Parkplätze.<span data-hide-m> Dazu kommt einmalig eine Gebühr von 129,00&nbsp;€, bis zu 100&nbsp;% Erstattung durch die gesetzliche Krankenkasse sind möglich.</span></p>
     <a href="preise.html" style="display:inline-flex;align-items:center;gap:12px;background:#050506;color:#F2EFEA;padding:17px 28px;font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;transition:background .3s,color .3s" data-hh="h3" data-grund="schwarz" data-fuell="hell">Alle Details <span aria-hidden="true">→</span></a>
   </div>
 </section>
@@ -1140,7 +1176,7 @@ body[data-sub] #ausstattung>div[style*="max-width:1500px"],#loslegen>div[style*=
     <div data-faq-side style="position:sticky;top:clamp(90px,14vh,140px)">
       <div style="display:flex;align-items:center;gap:14px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.26em;color:#9A9AA2"><span style="display:block;width:28px;height:1px;background:#E10600"></span>06 — FRAGEN</div>
       <h2 style="margin:clamp(22px,3vw,40px) 0 0;font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:clamp(52px,7.5vw,130px);line-height:.86;text-transform:uppercase;color:#F2EFEA">Kurz geklärt<span style="color:#E10600">.</span></h2>
-      <p style="margin:clamp(18px,2vw,28px) 0 0;max-width:36ch;font-size:15px;line-height:1.7;color:#9A9AA2">Was nicht dabei ist: kurz anrufen.<br><span style="white-space:nowrap"><a href="tel:+4916090285812" style="color:#F2EFEA;border-bottom:1px solid rgba(225,6,0,.6)">0160 90285812</a>, täglich 06–24 Uhr.</span></p>
+      <p style="margin:clamp(18px,2vw,28px) 0 0;max-width:36ch;font-size:15px;line-height:1.7;color:#9A9AA2">Was nicht dabei ist: kurz anrufen.<br><span style="white-space:nowrap"><a href="tel:+4916090285812" style="color:#F2EFEA;border-bottom:1px solid rgba(225,6,0,.6)">0160 90285812</a>, täglich 06:00–00:00 Uhr.</span></p>
       <a data-mehr href="neu-hier.html#faq">Alle Fragen <span aria-hidden="true">→</span></a>
     </div>
     <div style="display:flex;flex-direction:column;border-top:1px solid rgba(255,255,255,.12)">
@@ -1148,6 +1184,7 @@ body[data-sub] #ausstattung>div[style*="max-width:1500px"],#loslegen>div[style*=
       <div style="border-bottom:1px solid rgba(255,255,255,.12)"><div data-faq-head data-on-click="toggleFaq" style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:clamp(20px,2.4vw,30px) 0;cursor:pointer"><h3 style="margin:0;font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:800;font-size:clamp(24px,2.4vw,40px);line-height:1;text-transform:uppercase;color:#F2EFEA"><button type="button" data-faq-btn aria-expanded="false" aria-controls="faq-3">Kann ich das Studio vorher testen?</button></h3><span data-faq-icon aria-hidden="true" style="flex:0 0 auto;font-family:'IBM Plex Mono',monospace;font-size:22px;line-height:1;color:#E10600;transition:transform .4s cubic-bezier(.16,1,.3,1)">+</span></div><div data-faq-body id="faq-3" aria-hidden="true" style="max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.16,1,.3,1)"><p style="margin:0 0 26px;max-width:60ch;font-size:15.5px;line-height:1.75;color:#C4C4CA;text-wrap:pretty">Ja. Ruf kurz an oder komm zu den Beratungszeiten vorbei. Wir zeigen dir alles und du trainierst eine Einheit zur Probe, ohne Verpflichtung.</p></div></div>
       <div style="border-bottom:1px solid rgba(255,255,255,.12)"><div data-faq-head data-on-click="toggleFaq" style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:clamp(20px,2.4vw,30px) 0;cursor:pointer"><h3 style="margin:0;font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:800;font-size:clamp(24px,2.4vw,40px);line-height:1;text-transform:uppercase;color:#F2EFEA"><button type="button" data-faq-btn aria-expanded="false" aria-controls="faq-4">Was brauche ich für das erste Training?</button></h3><span data-faq-icon aria-hidden="true" style="flex:0 0 auto;font-family:'IBM Plex Mono',monospace;font-size:22px;line-height:1;color:#E10600;transition:transform .4s cubic-bezier(.16,1,.3,1)">+</span></div><div data-faq-body id="faq-4" aria-hidden="true" style="max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.16,1,.3,1)"><p style="margin:0 0 26px;max-width:60ch;font-size:15.5px;line-height:1.75;color:#C4C4CA;text-wrap:pretty">Bequeme Sportsachen, saubere Schuhe und ein Handtuch reichen. Umkleiden und Duschen haben wir da.</p></div></div>
     </div>
+    <a data-mehr data-nur-m href="neu-hier.html#faq">Alle Fragen <span aria-hidden="true">→</span></a>
   </div>
 </section>
 
@@ -1155,11 +1192,12 @@ body[data-sub] #ausstattung>div[style*="max-width:1500px"],#loslegen>div[style*=
   <div style="max-width:1500px;margin:0 auto;border-top:1px solid rgba(255,255,255,.12);padding-top:clamp(60px,8vw,120px)">
     <div style="display:flex;align-items:center;gap:14px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.26em;color:#9A9AA2;animation:hs-in .9s cubic-bezier(.16,1,.3,1) both;animation-timeline:view();animation-range:entry 0% cover 18%"><span style="display:block;width:28px;height:1px;background:#E10600"></span>07 — STANDORT &amp; ÖFFNUNGSZEITEN</div>
     <h2 style="margin:clamp(22px,3vw,40px) 0 clamp(40px,5vw,72px);font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:clamp(56px,10vw,180px);line-height:.86;text-transform:uppercase;color:#F2EFEA;animation:hs-rise 1s cubic-bezier(.16,1,.3,1) both;animation-timeline:view();animation-range:entry 4% cover 32%">Stracke&shy;straße 22<span style="color:#E10600">.</span></h2>
+    <p data-nur-m data-ort>59929 Brilon</p>
     <div data-two style="display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);align-items:start">
       <div style="display:flex;flex-direction:column">
         <div data-kv style="display:grid;grid-template-columns:minmax(0,.4fr) minmax(0,.6fr);gap:18px;padding:17px 0;border-top:1px solid rgba(255,255,255,.12)"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.2em;color:#9A9AA2;padding-top:4px">ADRESSE</span><span style="font-size:16px;line-height:1.55">HSK Performance Center<br>Strackestraße 22<br>59929 Brilon · Hochsauerlandkreis</span></div>
-        <div data-kv style="display:grid;grid-template-columns:minmax(0,.4fr) minmax(0,.6fr);gap:18px;padding:17px 0;border-top:1px solid rgba(255,255,255,.12)"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.2em;color:#9A9AA2;padding-top:4px">ÖFFNUNGSZEITEN</span><span style="font-size:16px;line-height:1.55;display:flex;flex-direction:column;gap:6px"><span style="font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:34px;line-height:.9" data-zeit>Täglich 06 — 24 Uhr</span><span style="display:inline-flex;align-items:center;gap:9px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.2em;color:#C4C4CA"><span style="display:block;width:6px;height:6px;background:#4A9E2E;box-shadow:0 0 9px rgba(74,158,46,.9)"></span><span data-text="statusText"></span></span></span></div>
-        <div data-kv style="display:grid;grid-template-columns:minmax(0,.4fr) minmax(0,.6fr);gap:18px;padding:17px 0;border-top:1px solid rgba(255,255,255,.12)"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.2em;color:#9A9AA2;padding-top:4px">BERATUNG VOR ORT</span><span style="font-size:16px;line-height:1.55">Mo — Sa&nbsp; 08:00 — 12:00<br>Mo — Fr&nbsp; 15:30 — 20:30</span></div>
+        <div data-kv style="display:grid;grid-template-columns:minmax(0,.4fr) minmax(0,.6fr);gap:18px;padding:17px 0;border-top:1px solid rgba(255,255,255,.12)"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.2em;color:#9A9AA2;padding-top:4px">ÖFFNUNGSZEITEN</span><span style="font-size:16px;line-height:1.55;display:flex;flex-direction:column;gap:6px"><span style="font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:34px;line-height:.9" data-zeit>Täglich 06:00–00:00</span><span style="display:inline-flex;align-items:center;gap:9px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.2em;color:#C4C4CA"><span style="display:block;width:6px;height:6px;background:#4A9E2E;box-shadow:0 0 9px rgba(74,158,46,.9)"></span><span data-text="statusText"></span></span></span></div>
+        <div data-kv style="display:grid;grid-template-columns:minmax(0,.4fr) minmax(0,.6fr);gap:18px;padding:17px 0;border-top:1px solid rgba(255,255,255,.12)"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.2em;color:#9A9AA2;padding-top:4px">BERATUNG VOR ORT</span><span style="font-size:16px;line-height:1.55">Mo — Sa&nbsp; 08:00 — 12:00<br>Mo — Fr&nbsp; 16:00 — 20:00</span></div>
         <div data-kv style="display:grid;grid-template-columns:minmax(0,.4fr) minmax(0,.6fr);gap:18px;padding:17px 0;border-top:1px solid rgba(255,255,255,.12)"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.2em;color:#9A9AA2;padding-top:4px">TELEFON</span><a href="tel:+4916090285812" style="font-size:16px;line-height:1.55">0160 90285812</a></div>
         <div data-kv style="display:grid;grid-template-columns:minmax(0,.4fr) minmax(0,.6fr);gap:18px;padding:17px 0;border-top:1px solid rgba(255,255,255,.12)"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.2em;color:#9A9AA2;padding-top:4px">E-MAIL</span><a href="mailto:sb@hsk.fitness" style="font-size:16px;line-height:1.55">sb@hsk.fitness</a></div>
         <div data-kv style="display:grid;grid-template-columns:minmax(0,.4fr) minmax(0,.6fr);gap:18px;padding:17px 0;border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12)"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.2em;color:#9A9AA2;padding-top:4px">PARKEN</span><span style="font-size:16px;line-height:1.55">Kostenfrei auf dem Parkdeck, Einfahrt Kirchenstraße</span></div>
@@ -1189,12 +1227,12 @@ body[data-sub] #ausstattung>div[style*="max-width:1500px"],#loslegen>div[style*=
 <section id="loslegen" data-screen-label="09 Loslegen" style="position:relative;background:#E10600;color:#050506;overflow:hidden">
   <div style="border-bottom:1px solid rgba(0,0,0,.3);overflow:hidden;padding:clamp(14px,1.6vw,22px) 0">
     <div style="display:flex;width:max-content;animation:hs-mq 26s linear infinite;font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:clamp(60px,10vw,180px);text-transform:uppercase;line-height:.9;white-space:nowrap">
-      <span style="padding:0 .35em">Jetzt anfangen</span><span style="padding:0 .15em">●</span><span style="padding:0 .35em">Probetraining ohne Termin</span><span style="padding:0 .15em">●</span><span style="padding:0 .35em">Täglich 06–24 Uhr</span><span style="padding:0 .15em">●</span>
-      <span style="padding:0 .35em">Jetzt anfangen</span><span style="padding:0 .15em">●</span><span style="padding:0 .35em">Probetraining ohne Termin</span><span style="padding:0 .15em">●</span><span style="padding:0 .35em">Täglich 06–24 Uhr</span><span style="padding:0 .15em">●</span>
+      <span style="padding:0 .35em">Jetzt anfangen</span><span style="padding:0 .15em">●</span><span style="padding:0 .35em">Probetraining ohne Termin</span><span style="padding:0 .15em">●</span><span style="padding:0 .35em">Täglich 06:00–00:00 Uhr</span><span style="padding:0 .15em">●</span>
+      <span style="padding:0 .35em">Jetzt anfangen</span><span style="padding:0 .15em">●</span><span style="padding:0 .35em">Probetraining ohne Termin</span><span style="padding:0 .15em">●</span><span style="padding:0 .35em">Täglich 06:00–00:00 Uhr</span><span style="padding:0 .15em">●</span>
     </div>
   </div>
   <div style="max-width:1500px;margin:0 auto;padding:clamp(40px,5vw,72px) clamp(18px,4vw,64px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px 40px">
-    <p style="margin:0;max-width:44ch;font-size:clamp(16px,1.3vw,20px);line-height:1.6;color:#2A0300;text-wrap:pretty">Schreib kurz, was du dir wünschst. Wir melden uns persönlich und klären alles in Ruhe, auch wenn du noch nicht weißt, wo du anfangen sollst.</p>
+    <p style="margin:0;max-width:44ch;font-size:clamp(16px,1.3vw,20px);line-height:1.6;color:#2A0300;text-wrap:pretty">Schreib kurz, was du dir wünschst. Wir melden uns persönlich<span data-hide-m> und klären alles in Ruhe, auch wenn du noch nicht weißt, wo du anfangen sollst</span>.</p>
     <div style="display:flex;flex-wrap:wrap;align-items:center;gap:18px">
       <a href="mitglied-werden.html" style="display:inline-flex;align-items:center;gap:12px;background:#050506;color:#F2EFEA;padding:18px 30px;font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;transition:background .3s,color .3s" data-hh="h4" data-grund="schwarz" data-fuell="hell">Mitglied werden <span aria-hidden="true">→</span></a>
       <a href="tel:+4916090285812" style="color:#050506;font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;border-bottom:1px solid #050506;padding-bottom:4px">Anrufen: 0160 90285812</a>
@@ -1223,5 +1261,5 @@ body[data-sub] #ausstattung>div[style*="max-width:1500px"],#loslegen>div[style*=
 <svg data-grain aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:60;opacity:.07;pointer-events:none;mix-blend-mode:overlay"><filter id="grainL"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"></feTurbulence></filter><rect width="100%" height="100%" filter="url(#grainL)"></rect></svg>
 <script src="assets/js/site.js"></script>
 <script src="assets/js/marquee.js"></script>
-<script src="assets/test/dienstag.js"></script><script src="assets/test/stimmen.js"></script></body>
+<script src="assets/test/dienstag.js"></script></body>
 </html>
