@@ -712,6 +712,40 @@
     io.observe(los); io.observe(fuss);
   }
 
+  /* Dunkler Film im Kopf der Unterseiten. Läuft nur im Bild und im sichtbaren Tab. Bei
+     reduzierter Bewegung, Datensparen oder 2G steht das Bild, der Knopf startet ihn trotzdem. */
+  function kopfFilm() {
+    var f = document.querySelector('[data-kopf-film]'), v = f && f.querySelector('video'), k = document.querySelector('[data-kopf-pause]');
+    if (!v || !k || !window.IntersectionObserver) return;
+    var netz = navigator.connection || {};
+    var will = !netz.saveData && !/(^|-)2g$/.test(netz.effectiveType || '') && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var imBild = false;
+    function los() {
+      if (!will || !imBild || document.hidden) { v.pause(); return; }
+      if (!v.getAttribute('src')) { v.muted = true; v.src = (window.innerWidth <= 900 && v.dataset.srcMobile) || v.dataset.src; }
+      if (v.error) v.load(); // nach einem Verbindungsabriss neu versuchen
+      var p = v.play();
+      if (p && p.catch) p.catch(function () {}); // Stromsparmodus am iPhone: Bild bleibt, Knopf zeigt „abspielen"
+    }
+    function knopf() {
+      k.toggleAttribute('data-steht', v.paused);
+      k.setAttribute('aria-label', v.paused ? 'Hintergrundfilm abspielen' : 'Hintergrundfilm anhalten');
+    }
+    ['play', 'pause'].forEach(function (n) { v.addEventListener(n, knopf); });
+    v.addEventListener('playing', function () { f.setAttribute('data-laeuft', ''); });
+    k.addEventListener('click', function () { will = v.paused; los(); });
+    document.addEventListener('visibilitychange', los);
+    window.addEventListener('pageshow', los);
+    var start = function () {
+      knopf();
+      k.hidden = false; // vorher könnte er noch nichts bewirken
+      new IntersectionObserver(function (e) { imBild = e[e.length - 1].isIntersecting; los(); }).observe(f);
+    };
+    // Erst die Seite, dann der Film
+    if (document.readyState === 'complete') setTimeout(start, 300);
+    else window.addEventListener('load', function () { setTimeout(start, 300); });
+  }
+
   /* Menü schließen, wenn man die Seite verlässt (sonst steht es nach „Zurück"
      offen über der Seite) oder das Gerät so breit dreht, dass es keinen
      Schließen-Knopf mehr gibt. */
@@ -844,6 +878,7 @@
     hellWaechter();
     vorhangFokus();
     leisteAmEnde();
+    kopfFilm();
     wire();
     bootForm();
     app.__render();

@@ -213,7 +213,8 @@ html:not([data-maus]) a:active,html:not([data-maus]) button:active,html:not([dat
   body[data-sub] main>section div[style*="margin-bottom:clamp(36px,4.6vw,64px)"]{margin-bottom:24px!important}
   body[data-sub] main>section[data-legal]{padding-top:96px!important;padding-bottom:52px!important}
   body[data-sub] main h1,body[data-sub] main h2{line-height:.96!important}
-  body[data-sub] main h1[data-luft]{line-height:1.05!important}     #kontakt [data-kv] a,#loslegen a[href^="tel:"],#faq a[href^="tel:"],#preise a[href$="#faq"],footer a[href^="tel:"],footer a[href^="mailto:"]{display:inline-flex;align-items:center;min-height:44px}
+  body[data-sub] main h1[data-luft],body[data-sub] main h2[data-luft],body[data-sub] main [data-legal] h2{line-height:var(--luft,1.04)!important}
+    #kontakt [data-kv] a,#loslegen a[href^="tel:"],#faq a[href^="tel:"],#preise a[href$="#faq"],footer a[href^="tel:"],footer a[href^="mailto:"]{display:inline-flex;align-items:center;min-height:44px}
   footer>div:first-child>div:not(:first-child){gap:0!important}
   footer>div:first-child>div:not(:first-child)>span:first-child{margin-bottom:8px}
   footer>div:first-child>div:not(:first-child)>a{display:flex;align-items:center;min-height:36px}
@@ -340,7 +341,25 @@ body[data-sub] [data-ein-plan]{margin-top:0}
   [data-ein-cta] a[data-ein-knopf]{padding:0 18px}
 }
 
-[data-hero-after]>div:last-child{line-height:.98!important}
+[data-hero-after]>div:last-child{line-height:1.04!important} [data-luft]{line-height:var(--luft,1.04)!important} [data-luft="2"]{--luft:1.12}
+
+[data-kopf-film]{position:absolute;inset:0 0 auto;height:100%;max-height:100vh;overflow:hidden;pointer-events:none;background:#050506 center/cover no-repeat}
+[data-kopf-film] video{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}
+[data-kopf-film][data-laeuft] video{opacity:1}
+[data-kopf-film] video::-webkit-media-controls-start-playback-button{display:none!important}
+[data-kopf-film]::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,6,.55),rgba(5,5,6,0) 34%,rgba(5,5,6,0) 50%,#050506 98%),linear-gradient(90deg,rgba(5,5,6,.86),rgba(5,5,6,.74) 45%,rgba(5,5,6,.52))}
+[data-kopf-film]~div{position:relative;z-index:1}
+[data-kopf-pause]{position:absolute;z-index:2;top:calc(clamp(130px,18vh,210px) - 15px);right:max(clamp(18px,4vw,64px),env(safe-area-inset-right));display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer;opacity:.6}
+[data-kopf-pause][hidden]{display:none}
+[data-kopf-pause]::before{content:"";box-sizing:content-box;width:3px;height:11px;border:solid #F2EFEA;border-width:0 3px}
+[data-kopf-pause][data-steht]::before{width:0;height:0;border-color:transparent transparent transparent #F2EFEA;border-width:6px 0 6px 10px;margin-left:3px}
+[data-kopf-pause]:focus-visible,:where(html[data-maus]) [data-kopf-pause]:hover{opacity:1}
+@media (max-width:900px){
+  [data-kopf-film]::after{background:linear-gradient(180deg,rgba(5,5,6,.5),rgba(5,5,6,0) 40%,rgba(5,5,6,0) 45%,#050506 98%),rgba(5,5,6,.76)}
+  [data-kopf-pause]{top:80px;right:max(6px,env(safe-area-inset-right))}
+    body:has([data-kopf-film]) [data-nav]{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:transparent!important;transition:background .1s!important}
+  body:has([data-kopf-film]) [data-nav][style*="rgba(5, 5, 6"],html[data-menu="open"] body:has([data-kopf-film]) [data-nav]{background:#050506!important}
+}
 
 [data-hero-name]{font-size:.47em;line-height:1.05;margin-bottom:.16em;color:#F2EFEA;white-space:nowrap}
 
@@ -566,8 +585,7 @@ body[data-sub] #ausstattung>div[style*="max-width:1500px"],#loslegen>div[style*=
 [data-form] label{display:flex;flex-direction:column;gap:10px;padding:22px 0;border-bottom:1px solid rgba(255,255,255,.12)}
 [data-form] label>span{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#9A9AA2}
 [data-form] input,[data-form] select,[data-form] textarea{width:100%;background:transparent;border:0;border-radius:0;color:#F2EFEA;font:inherit;font-size:16px;line-height:1.4;padding:4px 0;outline:none;box-shadow:0 1px 0 transparent;transition:box-shadow .3s}
-[data-form] select{background:#050506;cursor:pointer}
-[data-form] select option{background:#050506;color:#F2EFEA}
+[data-form] select{cursor:pointer} [data-form] select option{background:#050506;color:#F2EFEA}
 [data-form] textarea{resize:vertical;min-height:64px}
 [data-form] ::placeholder{color:#8A8A92}
 [data-form] input:focus-visible,[data-form] select:focus-visible,[data-form] textarea:focus-visible{outline:none;box-shadow:0 1px 0 #E10600}
@@ -680,7 +698,7 @@ body[data-sub] #ausstattung>div[style*="max-width:1500px"],#loslegen>div[style*=
 }
 
 @media print{
-  [data-nav],[data-overlay],[data-mbar],[data-progress],[data-boot],[data-if="booting"],svg[aria-hidden="true"],video{display:none!important}
+  [data-nav],[data-overlay],[data-mbar],[data-progress],[data-boot],[data-if="booting"],svg[aria-hidden="true"],video,[data-kopf-film],[data-kopf-pause]{display:none!important}
   body{background:#fff!important;color:#000!important}
   main{padding-top:0!important}
   #einstieg [data-kasten] [data-zug]{display:block!important;visibility:visible!important;animation:none!important}
@@ -692,6 +710,7 @@ body:not([data-sub]) #preise{margin-top:0!important}
 /* Ohne Skript: kein Vorhang, kein Menü-Overlay, keine Fortschrittsleiste, kein Reel */
 [data-if="booting"],[data-progress],[data-mbar],[data-reel-toggle]{display:none!important}
 [data-nav]{animation:none!important;background:rgba(5,5,6,.72)!important}
+@media (max-width:900px){body:has([data-kopf-film]) [data-nav]{background:#050506!important}}
 [style*="animation"]{animation-delay:0s!important}
 /* Der Öffnungsstatus kommt aus Skript — ohne Skript steht die feste Zeit */
 [data-text="statusText"]::after{content:"TÄGLICH 06:00–00:00 UHR"}
@@ -991,7 +1010,7 @@ body:not([data-sub]) #preise{margin-top:0!important}
     </div>
     <div data-hero-after style="position:absolute;left:clamp(18px,4vw,64px);right:clamp(18px,4vw,64px);bottom:clamp(26px,4vh,40px);display:flex;flex-direction:column;gap:18px;opacity:0;pointer-events:none">
       <div style="display:flex;align-items:center;gap:14px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.26em;color:#F2EFEA"><span style="display:block;width:28px;height:1px;background:#E10600"></span>01 — DIE HALLE · BRILON</div>
-      <div style="font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:clamp(56px,12vw,220px);line-height:.84;text-transform:uppercase;color:#F2EFEA">Die Halle<span style="color:#E10600">.</span> <span style="white-space:nowrap">Täglich 06–24<span style="color:#E10600">.</span></span></div>
+      <div data-luft style="font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:clamp(56px,12vw,220px);line-height:.84;text-transform:uppercase;color:#F2EFEA">Die Halle<span style="color:#E10600">.</span> <span style="white-space:nowrap">Täglich 06–24<span style="color:#E10600">.</span></span></div>
     </div>
   </div>
 </section>
@@ -1092,7 +1111,7 @@ body:not([data-sub]) #preise{margin-top:0!important}
   <div data-areas-grid style="position:sticky;top:0;height:100vh;overflow:hidden;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)">
     <div data-areas-index style="position:relative;display:flex;flex-direction:column;justify-content:center;gap:clamp(20px,3vh,36px);padding:clamp(80px,11vh,130px) clamp(18px,4vw,64px) clamp(28px,4vh,60px);border-right:1px solid rgba(255,255,255,.1)">
       <div style="display:flex;align-items:center;gap:14px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.26em;color:#9A9AA2"><span style="display:block;width:28px;height:1px;background:#E10600"></span>03 — TRAININGSBEREICHE</div>
-      <h2 data-areas-h2 style="margin:0;font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:clamp(40px,5.2vw,92px);line-height:.88;text-transform:uppercase;color:#F2EFEA">Drei Flächen.<br>Dein Tempo.</h2>
+      <h2 data-luft data-areas-h2 style="margin:0;font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:clamp(40px,5.2vw,92px);line-height:.88;text-transform:uppercase;color:#F2EFEA">Drei Flächen.<br>Dein Tempo.</h2>
       <div style="display:flex;flex-direction:column;border-bottom:1px solid rgba(255,255,255,.12)">
         <div data-area-row="0" role="button" tabindex="0" aria-label="Bereich Kraft anzeigen" data-on-click="goArea" style="position:relative;display:grid;grid-template-columns:3ch minmax(0,1fr);gap:18px;padding:clamp(14px,2vh,22px) 0 clamp(14px,2vh,22px) 18px;border-top:1px solid rgba(255,255,255,.12);cursor:pointer">
           <span data-area-bar style="position:absolute;left:0;top:0;bottom:0;width:2px;background:#E10600;transform:scaleY(0);transform-origin:top;transition:transform .5s cubic-bezier(.16,1,.3,1)"></span>
@@ -1175,14 +1194,14 @@ body:not([data-sub]) #preise{margin-top:0!important}
   <div data-two style="max-width:1500px;margin:0 auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,90px);align-items:start;border-top:1px solid rgba(255,255,255,.12);padding-top:clamp(60px,8vw,120px)">
     <div data-faq-side style="position:sticky;top:clamp(90px,14vh,140px)">
       <div style="display:flex;align-items:center;gap:14px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.26em;color:#9A9AA2"><span style="display:block;width:28px;height:1px;background:#E10600"></span>06 — FRAGEN</div>
-      <h2 style="margin:clamp(22px,3vw,40px) 0 0;font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:clamp(52px,7.5vw,130px);line-height:.86;text-transform:uppercase;color:#F2EFEA">Kurz geklärt<span style="color:#E10600">.</span></h2>
+      <h2 data-luft style="margin:clamp(22px,3vw,40px) 0 0;font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:clamp(52px,7.5vw,130px);line-height:.86;text-transform:uppercase;color:#F2EFEA">Kurz geklärt<span style="color:#E10600">.</span></h2>
       <p style="margin:clamp(18px,2vw,28px) 0 0;max-width:36ch;font-size:15px;line-height:1.7;color:#9A9AA2">Was nicht dabei ist: kurz anrufen.<br><span style="white-space:nowrap"><a href="tel:+4916090285812" style="color:#F2EFEA;border-bottom:1px solid rgba(225,6,0,.6)">0160 90285812</a>, täglich 06:00–00:00 Uhr.</span></p>
       <a data-mehr href="neu-hier.html#faq">Alle Fragen <span aria-hidden="true">→</span></a>
     </div>
     <div style="display:flex;flex-direction:column;border-top:1px solid rgba(255,255,255,.12)">
-      <div style="border-bottom:1px solid rgba(255,255,255,.12)"><div data-faq-head data-on-click="toggleFaq" style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:clamp(20px,2.4vw,30px) 0;cursor:pointer"><h3 style="margin:0;font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:800;font-size:clamp(24px,2.4vw,40px);line-height:1;text-transform:uppercase;color:#F2EFEA"><button type="button" data-faq-btn aria-expanded="false" aria-controls="faq-1">Ich habe noch nie trainiert. Bin ich hier richtig?</button></h3><span data-faq-icon aria-hidden="true" style="flex:0 0 auto;font-family:'IBM Plex Mono',monospace;font-size:22px;line-height:1;color:#E10600;transition:transform .4s cubic-bezier(.16,1,.3,1)">+</span></div><div data-faq-body id="faq-1" aria-hidden="true" style="max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.16,1,.3,1)"><p style="margin:0 0 26px;max-width:60ch;font-size:15.5px;line-height:1.75;color:#C4C4CA;text-wrap:pretty">Ja, genau richtig. Du bekommst eine persönliche Einweisung und einen Plan, der zu deinem Stand passt. Vorkenntnisse brauchst du keine, und fit sein musst du vorher auch nicht.</p></div></div>
-      <div style="border-bottom:1px solid rgba(255,255,255,.12)"><div data-faq-head data-on-click="toggleFaq" style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:clamp(20px,2.4vw,30px) 0;cursor:pointer"><h3 style="margin:0;font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:800;font-size:clamp(24px,2.4vw,40px);line-height:1;text-transform:uppercase;color:#F2EFEA"><button type="button" data-faq-btn aria-expanded="false" aria-controls="faq-3">Kann ich das Studio vorher testen?</button></h3><span data-faq-icon aria-hidden="true" style="flex:0 0 auto;font-family:'IBM Plex Mono',monospace;font-size:22px;line-height:1;color:#E10600;transition:transform .4s cubic-bezier(.16,1,.3,1)">+</span></div><div data-faq-body id="faq-3" aria-hidden="true" style="max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.16,1,.3,1)"><p style="margin:0 0 26px;max-width:60ch;font-size:15.5px;line-height:1.75;color:#C4C4CA;text-wrap:pretty">Ja. Ruf kurz an oder komm zu den Beratungszeiten vorbei. Wir zeigen dir alles und du trainierst eine Einheit zur Probe, ohne Verpflichtung.</p></div></div>
-      <div style="border-bottom:1px solid rgba(255,255,255,.12)"><div data-faq-head data-on-click="toggleFaq" style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:clamp(20px,2.4vw,30px) 0;cursor:pointer"><h3 style="margin:0;font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:800;font-size:clamp(24px,2.4vw,40px);line-height:1;text-transform:uppercase;color:#F2EFEA"><button type="button" data-faq-btn aria-expanded="false" aria-controls="faq-4">Was brauche ich für das erste Training?</button></h3><span data-faq-icon aria-hidden="true" style="flex:0 0 auto;font-family:'IBM Plex Mono',monospace;font-size:22px;line-height:1;color:#E10600;transition:transform .4s cubic-bezier(.16,1,.3,1)">+</span></div><div data-faq-body id="faq-4" aria-hidden="true" style="max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.16,1,.3,1)"><p style="margin:0 0 26px;max-width:60ch;font-size:15.5px;line-height:1.75;color:#C4C4CA;text-wrap:pretty">Bequeme Sportsachen, saubere Schuhe und ein Handtuch reichen. Umkleiden und Duschen haben wir da.</p></div></div>
+      <div style="border-bottom:1px solid rgba(255,255,255,.12)"><div data-faq-head data-on-click="toggleFaq" style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:clamp(20px,2.4vw,30px) 0;cursor:pointer"><h3 data-luft style="margin:0;font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:800;font-size:clamp(24px,2.4vw,40px);line-height:1;text-transform:uppercase;color:#F2EFEA"><button type="button" data-faq-btn aria-expanded="false" aria-controls="faq-1">Ich habe noch nie trainiert. Bin ich hier richtig?</button></h3><span data-faq-icon aria-hidden="true" style="flex:0 0 auto;font-family:'IBM Plex Mono',monospace;font-size:22px;line-height:1;color:#E10600;transition:transform .4s cubic-bezier(.16,1,.3,1)">+</span></div><div data-faq-body id="faq-1" aria-hidden="true" style="max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.16,1,.3,1)"><p style="margin:0 0 26px;max-width:60ch;font-size:15.5px;line-height:1.75;color:#C4C4CA;text-wrap:pretty">Ja, genau richtig. Du bekommst eine persönliche Einweisung und einen Plan, der zu deinem Stand passt. Vorkenntnisse brauchst du keine, und fit sein musst du vorher auch nicht.</p></div></div>
+      <div style="border-bottom:1px solid rgba(255,255,255,.12)"><div data-faq-head data-on-click="toggleFaq" style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:clamp(20px,2.4vw,30px) 0;cursor:pointer"><h3 data-luft style="margin:0;font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:800;font-size:clamp(24px,2.4vw,40px);line-height:1;text-transform:uppercase;color:#F2EFEA"><button type="button" data-faq-btn aria-expanded="false" aria-controls="faq-3">Kann ich das Studio vorher testen?</button></h3><span data-faq-icon aria-hidden="true" style="flex:0 0 auto;font-family:'IBM Plex Mono',monospace;font-size:22px;line-height:1;color:#E10600;transition:transform .4s cubic-bezier(.16,1,.3,1)">+</span></div><div data-faq-body id="faq-3" aria-hidden="true" style="max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.16,1,.3,1)"><p style="margin:0 0 26px;max-width:60ch;font-size:15.5px;line-height:1.75;color:#C4C4CA;text-wrap:pretty">Ja. Ruf kurz an oder komm zu den Beratungszeiten vorbei. Wir zeigen dir alles und du trainierst eine Einheit zur Probe, ohne Verpflichtung.</p></div></div>
+      <div style="border-bottom:1px solid rgba(255,255,255,.12)"><div data-faq-head data-on-click="toggleFaq" style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:clamp(20px,2.4vw,30px) 0;cursor:pointer"><h3 data-luft style="margin:0;font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:800;font-size:clamp(24px,2.4vw,40px);line-height:1;text-transform:uppercase;color:#F2EFEA"><button type="button" data-faq-btn aria-expanded="false" aria-controls="faq-4">Was brauche ich für das erste Training?</button></h3><span data-faq-icon aria-hidden="true" style="flex:0 0 auto;font-family:'IBM Plex Mono',monospace;font-size:22px;line-height:1;color:#E10600;transition:transform .4s cubic-bezier(.16,1,.3,1)">+</span></div><div data-faq-body id="faq-4" aria-hidden="true" style="max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.16,1,.3,1)"><p style="margin:0 0 26px;max-width:60ch;font-size:15.5px;line-height:1.75;color:#C4C4CA;text-wrap:pretty">Bequeme Sportsachen, saubere Schuhe und ein Handtuch reichen. Umkleiden und Duschen haben wir da.</p></div></div>
     </div>
     <a data-mehr data-nur-m href="neu-hier.html#faq">Alle Fragen <span aria-hidden="true">→</span></a>
   </div>
@@ -1196,7 +1215,7 @@ body:not([data-sub]) #preise{margin-top:0!important}
     <div data-two style="display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);align-items:start">
       <div style="display:flex;flex-direction:column">
         <div data-kv style="display:grid;grid-template-columns:minmax(0,.4fr) minmax(0,.6fr);gap:18px;padding:17px 0;border-top:1px solid rgba(255,255,255,.12)"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.2em;color:#9A9AA2;padding-top:4px">ADRESSE</span><span style="font-size:16px;line-height:1.55">HSK Performance Center<br>Strackestraße 22<br>59929 Brilon · Hochsauerlandkreis</span></div>
-        <div data-kv style="display:grid;grid-template-columns:minmax(0,.4fr) minmax(0,.6fr);gap:18px;padding:17px 0;border-top:1px solid rgba(255,255,255,.12)"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.2em;color:#9A9AA2;padding-top:4px">ÖFFNUNGSZEITEN</span><span style="font-size:16px;line-height:1.55;display:flex;flex-direction:column;gap:6px"><span style="font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:34px;line-height:.9" data-zeit>Täglich 06:00–00:00</span><span style="display:inline-flex;align-items:center;gap:9px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.2em;color:#C4C4CA"><span style="display:block;width:6px;height:6px;background:#4A9E2E;box-shadow:0 0 9px rgba(74,158,46,.9)"></span><span data-text="statusText"></span></span></span></div>
+        <div data-kv style="display:grid;grid-template-columns:minmax(0,.4fr) minmax(0,.6fr);gap:18px;padding:17px 0;border-top:1px solid rgba(255,255,255,.12)"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.2em;color:#9A9AA2;padding-top:4px">ÖFFNUNGSZEITEN</span><span style="font-size:16px;line-height:1.55;display:flex;flex-direction:column;gap:6px"><span data-luft style="font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:34px;line-height:.9" data-zeit>Täglich 06:00–00:00</span><span style="display:inline-flex;align-items:center;gap:9px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.2em;color:#C4C4CA"><span style="display:block;width:6px;height:6px;background:#4A9E2E;box-shadow:0 0 9px rgba(74,158,46,.9)"></span><span data-text="statusText"></span></span></span></div>
         <div data-kv style="display:grid;grid-template-columns:minmax(0,.4fr) minmax(0,.6fr);gap:18px;padding:17px 0;border-top:1px solid rgba(255,255,255,.12)"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.2em;color:#9A9AA2;padding-top:4px">BERATUNG VOR ORT</span><span style="font-size:16px;line-height:1.55">Mo — Sa&nbsp; 08:00 — 12:00<br>Mo — Fr&nbsp; 16:00 — 20:00</span></div>
         <div data-kv style="display:grid;grid-template-columns:minmax(0,.4fr) minmax(0,.6fr);gap:18px;padding:17px 0;border-top:1px solid rgba(255,255,255,.12)"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.2em;color:#9A9AA2;padding-top:4px">TELEFON</span><a href="tel:+4916090285812" style="font-size:16px;line-height:1.55">0160 90285812</a></div>
         <div data-kv style="display:grid;grid-template-columns:minmax(0,.4fr) minmax(0,.6fr);gap:18px;padding:17px 0;border-top:1px solid rgba(255,255,255,.12)"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.2em;color:#9A9AA2;padding-top:4px">E-MAIL</span><a href="mailto:sb@hsk.fitness" style="font-size:16px;line-height:1.55">sb@hsk.fitness</a></div>
@@ -1226,7 +1245,7 @@ body:not([data-sub]) #preise{margin-top:0!important}
 
 <section id="loslegen" data-screen-label="09 Loslegen" style="position:relative;background:#E10600;color:#050506;overflow:hidden">
   <div style="border-bottom:1px solid rgba(0,0,0,.3);overflow:hidden;padding:clamp(14px,1.6vw,22px) 0">
-    <div style="display:flex;width:max-content;animation:hs-mq 26s linear infinite;font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:clamp(60px,10vw,180px);text-transform:uppercase;line-height:.9;white-space:nowrap">
+    <div data-luft style="display:flex;width:max-content;animation:hs-mq 26s linear infinite;font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:clamp(60px,10vw,180px);text-transform:uppercase;line-height:.9;white-space:nowrap">
       <span style="padding:0 .35em">Jetzt anfangen</span><span style="padding:0 .15em">●</span><span style="padding:0 .35em">Probetraining ohne Termin</span><span style="padding:0 .15em">●</span><span style="padding:0 .35em">Täglich 06:00–00:00 Uhr</span><span style="padding:0 .15em">●</span>
       <span style="padding:0 .35em">Jetzt anfangen</span><span style="padding:0 .15em">●</span><span style="padding:0 .35em">Probetraining ohne Termin</span><span style="padding:0 .15em">●</span><span style="padding:0 .35em">Täglich 06:00–00:00 Uhr</span><span style="padding:0 .15em">●</span>
     </div>

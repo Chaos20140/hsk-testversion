@@ -213,7 +213,8 @@ html:not([data-maus]) a:active,html:not([data-maus]) button:active,html:not([dat
   body[data-sub] main>section div[style*="margin-bottom:clamp(36px,4.6vw,64px)"]{margin-bottom:24px!important}
   body[data-sub] main>section[data-legal]{padding-top:96px!important;padding-bottom:52px!important}
   body[data-sub] main h1,body[data-sub] main h2{line-height:.96!important}
-  body[data-sub] main h1[data-luft]{line-height:1.05!important}     #kontakt [data-kv] a,#loslegen a[href^="tel:"],#faq a[href^="tel:"],#preise a[href$="#faq"],footer a[href^="tel:"],footer a[href^="mailto:"]{display:inline-flex;align-items:center;min-height:44px}
+  body[data-sub] main h1[data-luft],body[data-sub] main h2[data-luft],body[data-sub] main [data-legal] h2{line-height:var(--luft,1.04)!important}
+    #kontakt [data-kv] a,#loslegen a[href^="tel:"],#faq a[href^="tel:"],#preise a[href$="#faq"],footer a[href^="tel:"],footer a[href^="mailto:"]{display:inline-flex;align-items:center;min-height:44px}
   footer>div:first-child>div:not(:first-child){gap:0!important}
   footer>div:first-child>div:not(:first-child)>span:first-child{margin-bottom:8px}
   footer>div:first-child>div:not(:first-child)>a{display:flex;align-items:center;min-height:36px}
@@ -340,7 +341,25 @@ body[data-sub] [data-ein-plan]{margin-top:0}
   [data-ein-cta] a[data-ein-knopf]{padding:0 18px}
 }
 
-[data-hero-after]>div:last-child{line-height:.98!important}
+[data-hero-after]>div:last-child{line-height:1.04!important} [data-luft]{line-height:var(--luft,1.04)!important} [data-luft="2"]{--luft:1.12}
+
+[data-kopf-film]{position:absolute;inset:0 0 auto;height:100%;max-height:100vh;overflow:hidden;pointer-events:none;background:#050506 center/cover no-repeat}
+[data-kopf-film] video{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}
+[data-kopf-film][data-laeuft] video{opacity:1}
+[data-kopf-film] video::-webkit-media-controls-start-playback-button{display:none!important}
+[data-kopf-film]::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,6,.55),rgba(5,5,6,0) 34%,rgba(5,5,6,0) 50%,#050506 98%),linear-gradient(90deg,rgba(5,5,6,.86),rgba(5,5,6,.74) 45%,rgba(5,5,6,.52))}
+[data-kopf-film]~div{position:relative;z-index:1}
+[data-kopf-pause]{position:absolute;z-index:2;top:calc(clamp(130px,18vh,210px) - 15px);right:max(clamp(18px,4vw,64px),env(safe-area-inset-right));display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer;opacity:.6}
+[data-kopf-pause][hidden]{display:none}
+[data-kopf-pause]::before{content:"";box-sizing:content-box;width:3px;height:11px;border:solid #F2EFEA;border-width:0 3px}
+[data-kopf-pause][data-steht]::before{width:0;height:0;border-color:transparent transparent transparent #F2EFEA;border-width:6px 0 6px 10px;margin-left:3px}
+[data-kopf-pause]:focus-visible,:where(html[data-maus]) [data-kopf-pause]:hover{opacity:1}
+@media (max-width:900px){
+  [data-kopf-film]::after{background:linear-gradient(180deg,rgba(5,5,6,.5),rgba(5,5,6,0) 40%,rgba(5,5,6,0) 45%,#050506 98%),rgba(5,5,6,.76)}
+  [data-kopf-pause]{top:80px;right:max(6px,env(safe-area-inset-right))}
+    body:has([data-kopf-film]) [data-nav]{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:transparent!important;transition:background .1s!important}
+  body:has([data-kopf-film]) [data-nav][style*="rgba(5, 5, 6"],html[data-menu="open"] body:has([data-kopf-film]) [data-nav]{background:#050506!important}
+}
 
 [data-hero-name]{font-size:.47em;line-height:1.05;margin-bottom:.16em;color:#F2EFEA;white-space:nowrap}
 
@@ -566,8 +585,7 @@ body[data-sub] #ausstattung>div[style*="max-width:1500px"],#loslegen>div[style*=
 [data-form] label{display:flex;flex-direction:column;gap:10px;padding:22px 0;border-bottom:1px solid rgba(255,255,255,.12)}
 [data-form] label>span{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#9A9AA2}
 [data-form] input,[data-form] select,[data-form] textarea{width:100%;background:transparent;border:0;border-radius:0;color:#F2EFEA;font:inherit;font-size:16px;line-height:1.4;padding:4px 0;outline:none;box-shadow:0 1px 0 transparent;transition:box-shadow .3s}
-[data-form] select{background:#050506;cursor:pointer}
-[data-form] select option{background:#050506;color:#F2EFEA}
+[data-form] select{cursor:pointer} [data-form] select option{background:#050506;color:#F2EFEA}
 [data-form] textarea{resize:vertical;min-height:64px}
 [data-form] ::placeholder{color:#8A8A92}
 [data-form] input:focus-visible,[data-form] select:focus-visible,[data-form] textarea:focus-visible{outline:none;box-shadow:0 1px 0 #E10600}
@@ -680,7 +698,7 @@ body[data-sub] #ausstattung>div[style*="max-width:1500px"],#loslegen>div[style*=
 }
 
 @media print{
-  [data-nav],[data-overlay],[data-mbar],[data-progress],[data-boot],[data-if="booting"],svg[aria-hidden="true"],video{display:none!important}
+  [data-nav],[data-overlay],[data-mbar],[data-progress],[data-boot],[data-if="booting"],svg[aria-hidden="true"],video,[data-kopf-film],[data-kopf-pause]{display:none!important}
   body{background:#fff!important;color:#000!important}
   main{padding-top:0!important}
   #einstieg [data-kasten] [data-zug]{display:block!important;visibility:visible!important;animation:none!important}
@@ -692,6 +710,7 @@ body:not([data-sub]) #preise{margin-top:0!important}
 /* Ohne Skript: kein Vorhang, kein Menü-Overlay, keine Fortschrittsleiste, kein Reel */
 [data-if="booting"],[data-progress],[data-mbar],[data-reel-toggle]{display:none!important}
 [data-nav]{animation:none!important;background:rgba(5,5,6,.72)!important}
+@media (max-width:900px){body:has([data-kopf-film]) [data-nav]{background:#050506!important}}
 [style*="animation"]{animation-delay:0s!important}
 /* Der Öffnungsstatus kommt aus Skript — ohne Skript steht die feste Zeit */
 [data-text="statusText"]::after{content:"TÄGLICH 06:00–00:00 UHR"}
@@ -737,11 +756,12 @@ body:not([data-sub]) #preise{margin-top:0!important}
 </header>
 <main id="inhalt">
 <section data-screen-label="Training" style="position:relative;background:#050506;padding:clamp(130px,18vh,210px) clamp(18px,4vw,64px) clamp(60px,7vw,110px)">
+  <div data-kopf-film style="background-image:url(assets/bg-training.jpg)"><video muted loop playsinline preload="none" data-src="assets/bg-training.mp4" data-src-mobile="assets/bg-training-m.mp4" aria-hidden="true"></video></div><button data-kopf-pause type="button" aria-label="Hintergrundfilm anhalten" hidden></button>
   <div style="max-width:1500px;margin:0 auto">
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:28px 48px">
       <div>
-        <div style="display:flex;align-items:center;gap:14px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.26em;color:#9A9AA2;animation:hs-in .9s cubic-bezier(.16,1,.3,1) .1s both"><span style="display:block;width:28px;height:1px;background:#E10600"></span>TRAINING — BEREICHE UND GERÄTE</div>
-        <h1 style="margin:clamp(22px,3vw,40px) 0 0;font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:clamp(56px,10vw,170px);line-height:.96;text-transform:uppercase;color:#F2EFEA;animation:hs-rise 1s cubic-bezier(.16,1,.3,1) .2s both">Drei Flächen. <span style="color:#E10600;display:block">Dein Tempo.</span></h1>
+        <div style="display:flex;align-items:center;gap:14px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.26em;color:#9A9AA2;animation:hs-in .9s cubic-bezier(.16,1,.3,1) .1s both"><span style="display:block;width:28px;height:1px;background:#E10600"></span><span>TRAINING<span data-hide-m> — BEREICHE UND GERÄTE</span></span></div>
+        <h1 data-luft style="margin:clamp(22px,3vw,40px) 0 0;font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:clamp(56px,10vw,170px);line-height:.96;text-transform:uppercase;color:#F2EFEA;animation:hs-rise 1s cubic-bezier(.16,1,.3,1) .2s both">Drei Flächen. <span style="color:#E10600;display:block">Dein Tempo.</span></h1>
       </div>
       <p style="margin:0;max-width:40ch;font-size:clamp(15px,1.15vw,18px);line-height:1.7;color:#C4C4CA;text-wrap:pretty;animation:hs-in 1s cubic-bezier(.16,1,.3,1) .4s both">Kraft, Athletik und Ausdauer liegen bei uns in einer Halle, nur ein paar Schritte auseinander. Womit du anfängst, klären wir zusammen.</p>
     </div>
@@ -768,31 +788,31 @@ body:not([data-sub]) #preise{margin-top:0!important}
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.12);margin-top:clamp(40px,5vw,80px)">
       <article data-eq-card data-on-pointerenter="eqEnter" data-on-pointerleave="eqLeave" style="position:relative;background:#050506;padding:clamp(18px,2vw,28px);display:flex;flex-direction:column;gap:18px;animation:hs-in .9s cubic-bezier(.16,1,.3,1) both;animation-timeline:view();animation-range:entry 0% cover 24%">
         <div style="position:relative;aspect-ratio:16/10;overflow:hidden;background:#0E0E11"><img loading="lazy" decoding="async" src="assets/eq-sled.jpg" srcset="assets/eq-sled-720.jpg 720w, assets/eq-sled.jpg 1100w" sizes="(max-width: 900px) 100vw, 50vw" alt="Sprintbahn" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><video data-src="assets/v-track.mp4" data-src-mobile="assets/v-track-m.mp4" muted="muted" loop="loop" playsinline="playsinline" preload="none" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease" aria-hidden="true"></video><span style="position:absolute;left:12px;top:12px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.22em;color:#F2EFEA;background:rgba(5,5,6,.6);padding:5px 8px">01</span></div>
-        <div><h3 style="margin:0;font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:clamp(28px,2.6vw,42px);line-height:.95;text-transform:uppercase">Sprintbahn</h3><p style="margin:10px 0 0;font-size:14.5px;line-height:1.65;color:#9A9AA2;text-wrap:pretty">Eigene Kunstrasenbahn mit Markierung. Zum Sprinten, für Ausfallschritte oder einfach zum Warmwerden.</p></div>
+        <div><h3 data-luft style="margin:0;font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:clamp(28px,2.6vw,42px);line-height:.95;text-transform:uppercase">Sprintbahn</h3><p style="margin:10px 0 0;font-size:14.5px;line-height:1.65;color:#9A9AA2;text-wrap:pretty">Eigene Kunstrasenbahn mit Markierung. Zum Sprinten, für Ausfallschritte oder einfach zum Warmwerden.</p></div>
       </article>
       <article data-eq-card data-on-pointerenter="eqEnter" data-on-pointerleave="eqLeave" style="position:relative;background:#050506;padding:clamp(18px,2vw,28px);display:flex;flex-direction:column;gap:18px;animation:hs-in .9s cubic-bezier(.16,1,.3,1) both;animation-timeline:view();animation-range:entry 0% cover 24%">
         <div style="position:relative;aspect-ratio:16/10;overflow:hidden;background:#0E0E11"><img loading="lazy" decoding="async" src="assets/eq-platform.jpg" srcset="assets/eq-platform-720.jpg 720w, assets/eq-platform.jpg 1100w" sizes="(max-width: 900px) 100vw, 50vw" alt="Lifting-Plattform" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><video data-src="assets/cine-orbit.mp4" data-src-mobile="assets/cine-orbit-m.mp4" muted="muted" loop="loop" playsinline="playsinline" preload="none" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease" aria-hidden="true"></video><span style="position:absolute;left:12px;top:12px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.22em;color:#F2EFEA;background:rgba(5,5,6,.6);padding:5px 8px">02</span></div>
-        <div><h3 style="margin:0;font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:clamp(28px,2.6vw,42px);line-height:.95;text-transform:uppercase">Lifting-Plattformen</h3><p style="margin:10px 0 0;font-size:14.5px;line-height:1.65;color:#9A9AA2;text-wrap:pretty">Viel Platz und fester Boden für Übungen mit der Langhantel. Die Technik lernst du Schritt für Schritt.</p></div>
+        <div><h3 data-luft style="margin:0;font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:clamp(28px,2.6vw,42px);line-height:.95;text-transform:uppercase">Lifting-Plattformen</h3><p style="margin:10px 0 0;font-size:14.5px;line-height:1.65;color:#9A9AA2;text-wrap:pretty">Viel Platz und fester Boden für Übungen mit der Langhantel. Die Technik lernst du Schritt für Schritt.</p></div>
       </article>
       <article data-eq-card data-on-pointerenter="eqEnter" data-on-pointerleave="eqLeave" style="position:relative;background:#050506;padding:clamp(18px,2vw,28px);display:flex;flex-direction:column;gap:18px;animation:hs-in .9s cubic-bezier(.16,1,.3,1) both;animation-timeline:view();animation-range:entry 0% cover 24%">
         <div style="position:relative;aspect-ratio:16/10;overflow:hidden;background:#0E0E11"><img loading="lazy" decoding="async" src="assets/eq-plates.jpg" srcset="assets/eq-plates-720.jpg 720w, assets/eq-plates.jpg 1100w" sizes="(max-width: 900px) 100vw, 50vw" alt="Hantelscheiben im Ständer" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><video data-src="assets/cine-plates.mp4" data-src-mobile="assets/cine-plates-m.mp4" muted="muted" loop="loop" playsinline="playsinline" preload="none" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease" aria-hidden="true"></video><span style="position:absolute;left:12px;top:12px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.22em;color:#F2EFEA;background:rgba(5,5,6,.6);padding:5px 8px">03</span></div>
-        <div><h3 style="margin:0;font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:clamp(28px,2.6vw,42px);line-height:.95;text-transform:uppercase">Hantelscheiben</h3><p style="margin:10px 0 0;font-size:14.5px;line-height:1.65;color:#9A9AA2;text-wrap:pretty">Kalibrierte Scheiben, auf die Verlass ist, vom ersten Versuch bis zum Wettkampf.</p></div>
+        <div><h3 data-luft style="margin:0;font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:clamp(28px,2.6vw,42px);line-height:.95;text-transform:uppercase">Hantelscheiben</h3><p style="margin:10px 0 0;font-size:14.5px;line-height:1.65;color:#9A9AA2;text-wrap:pretty">Kalibrierte Scheiben, auf die Verlass ist, vom ersten Versuch bis zum Wettkampf.</p></div>
       </article>
       <article data-eq-card data-on-pointerenter="eqEnter" data-on-pointerleave="eqLeave" style="position:relative;background:#050506;padding:clamp(18px,2vw,28px);display:flex;flex-direction:column;gap:18px;animation:hs-in .9s cubic-bezier(.16,1,.3,1) both;animation-timeline:view();animation-range:entry 0% cover 24%">
         <div style="position:relative;aspect-ratio:16/10;overflow:hidden;background:#0E0E11"><img loading="lazy" decoding="async" src="assets/eq-racks.jpg" srcset="assets/eq-racks-720.jpg 720w, assets/eq-racks.jpg 1100w" sizes="(max-width: 900px) 100vw, 50vw" alt="Racks" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><video data-src="assets/m-racks.mp4" muted="muted" loop="loop" playsinline="playsinline" preload="none" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease" aria-hidden="true"></video><span style="position:absolute;left:12px;top:12px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.22em;color:#F2EFEA;background:rgba(5,5,6,.6);padding:5px 8px">04</span></div>
-        <div><h3 style="margin:0;font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:clamp(28px,2.6vw,42px);line-height:.95;text-transform:uppercase">Racks &amp; Cages</h3><p style="margin:10px 0 0;font-size:14.5px;line-height:1.65;color:#9A9AA2;text-wrap:pretty">Mehrere Stationen, damit niemand anstehen muss. Auch zum Üben mit der leeren Stange genau richtig.</p></div>
+        <div><h3 data-luft style="margin:0;font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:clamp(28px,2.6vw,42px);line-height:.95;text-transform:uppercase">Racks &amp; Cages</h3><p style="margin:10px 0 0;font-size:14.5px;line-height:1.65;color:#9A9AA2;text-wrap:pretty">Mehrere Stationen, damit niemand anstehen muss. Auch zum Üben mit der leeren Stange genau richtig.</p></div>
       </article>
       <article data-eq-card data-on-pointerenter="eqEnter" data-on-pointerleave="eqLeave" style="position:relative;background:#050506;padding:clamp(18px,2vw,28px);display:flex;flex-direction:column;gap:18px;animation:hs-in .9s cubic-bezier(.16,1,.3,1) both;animation-timeline:view();animation-range:entry 0% cover 24%">
         <div style="position:relative;aspect-ratio:16/10;overflow:hidden;background:#0E0E11"><img loading="lazy" decoding="async" src="assets/eq-machines.jpg" srcset="assets/eq-machines-720.jpg 720w, assets/eq-machines.jpg 1100w" sizes="(max-width: 900px) 100vw, 50vw" alt="Geräte für Beine, Rücken und Brust" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><video data-src="assets/cine-push.mp4" data-src-mobile="assets/cine-push-m.mp4" muted="muted" loop="loop" playsinline="playsinline" preload="none" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease" aria-hidden="true"></video><span style="position:absolute;left:12px;top:12px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.22em;color:#F2EFEA;background:rgba(5,5,6,.6);padding:5px 8px">05</span></div>
-        <div><h3 style="margin:0;font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:clamp(28px,2.6vw,42px);line-height:.95;text-transform:uppercase">Geführte Geräte</h3><p style="margin:10px 0 0;font-size:14.5px;line-height:1.65;color:#9A9AA2;text-wrap:pretty">Für Beine, Rücken und Brust. Ideal für den Einstieg, weil das Gerät die Bewegung vorgibt.</p></div>
+        <div><h3 data-luft style="margin:0;font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:clamp(28px,2.6vw,42px);line-height:.95;text-transform:uppercase">Geführte Geräte</h3><p style="margin:10px 0 0;font-size:14.5px;line-height:1.65;color:#9A9AA2;text-wrap:pretty">Für Beine, Rücken und Brust. Ideal für den Einstieg, weil das Gerät die Bewegung vorgibt.</p></div>
       </article>
       <article data-eq-card data-on-pointerenter="eqEnter" data-on-pointerleave="eqLeave" style="position:relative;background:#050506;padding:clamp(18px,2vw,28px);display:flex;flex-direction:column;gap:18px;animation:hs-in .9s cubic-bezier(.16,1,.3,1) both;animation-timeline:view();animation-range:entry 0% cover 24%">
         <div style="position:relative;aspect-ratio:16/10;overflow:hidden;background:#0E0E11"><img loading="lazy" decoding="async" src="assets/eq-treadmill.jpg" srcset="assets/eq-treadmill-720.jpg 720w, assets/eq-treadmill.jpg 1280w" sizes="(max-width: 900px) 100vw, 50vw" alt="Laufband" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><video data-src="assets/v-treadmill.mp4" data-src-mobile="assets/v-treadmill-m.mp4" muted="muted" loop="loop" playsinline="playsinline" preload="none" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease" aria-hidden="true"></video><span style="position:absolute;left:12px;top:12px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.22em;color:#F2EFEA;background:rgba(5,5,6,.6);padding:5px 8px">06</span></div>
-        <div><h3 style="margin:0;font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:clamp(28px,2.6vw,42px);line-height:.95;text-transform:uppercase">Ausdauer</h3><p style="margin:10px 0 0;font-size:14.5px;line-height:1.65;color:#9A9AA2;text-wrap:pretty">Laufbänder, Ski Erg, Rudergerät und Air Bike. Zum Warmwerden oder für mehr Kondition.</p></div>
+        <div><h3 data-luft style="margin:0;font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:clamp(28px,2.6vw,42px);line-height:.95;text-transform:uppercase">Ausdauer</h3><p style="margin:10px 0 0;font-size:14.5px;line-height:1.65;color:#9A9AA2;text-wrap:pretty">Laufbänder, Ski Erg, Rudergerät und Air Bike. Zum Warmwerden oder für mehr Kondition.</p></div>
       </article>
     </div>
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px 40px;margin-top:clamp(40px,5vw,72px);padding-top:clamp(24px,3vw,40px);border-top:1px solid rgba(255,255,255,.12)">
-      <div><div style="font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:clamp(28px,3vw,48px);line-height:.95;text-transform:uppercase">Auf dem Papier ist das eine Liste.<br><span style="color:#E10600">Auf der Fläche merkst du den Unterschied.</span></div><p style="margin:14px 0 0;max-width:56ch;font-size:15px;line-height:1.7;color:#9A9AA2">Komm vorbei, sieh dir die Geräte an und trainier eine Einheit zur Probe. Ohne Termin, ohne Verpflichtung.</p></div>
+      <div><div data-luft style="font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:clamp(28px,3vw,48px);line-height:.95;text-transform:uppercase">Auf dem Papier ist das eine Liste.<br><span style="color:#E10600">Auf der Fläche merkst du den Unterschied.</span></div><p style="margin:14px 0 0;max-width:56ch;font-size:15px;line-height:1.7;color:#9A9AA2">Komm vorbei, sieh dir die Geräte an und trainier eine Einheit zur Probe. Ohne Termin, ohne Verpflichtung.</p></div>
       <a href="mitglied-werden.html" style="display:inline-flex;align-items:center;gap:12px;background:#E10600;color:#fff;padding:17px 28px;font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;transition:background .3s,color .3s" data-hh="training-1" data-grund="rot" data-fuell="hell">Probetraining anfragen <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -800,7 +820,7 @@ body:not([data-sub]) #preise{margin-top:0!important}
 
 <section id="loslegen" data-screen-label="09 Loslegen" style="position:relative;background:#E10600;color:#050506;overflow:hidden">
   <div style="border-bottom:1px solid rgba(0,0,0,.3);overflow:hidden;padding:clamp(14px,1.6vw,22px) 0">
-    <div style="display:flex;width:max-content;animation:hs-mq 26s linear infinite;font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:clamp(60px,10vw,180px);text-transform:uppercase;line-height:.9;white-space:nowrap">
+    <div data-luft style="display:flex;width:max-content;animation:hs-mq 26s linear infinite;font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:clamp(60px,10vw,180px);text-transform:uppercase;line-height:.9;white-space:nowrap">
       <span style="padding:0 .35em">Jetzt anfangen</span><span style="padding:0 .15em">●</span><span style="padding:0 .35em">Probetraining ohne Termin</span><span style="padding:0 .15em">●</span><span style="padding:0 .35em">Täglich 06:00–00:00 Uhr</span><span style="padding:0 .15em">●</span>
       <span style="padding:0 .35em">Jetzt anfangen</span><span style="padding:0 .15em">●</span><span style="padding:0 .35em">Probetraining ohne Termin</span><span style="padding:0 .15em">●</span><span style="padding:0 .35em">Täglich 06:00–00:00 Uhr</span><span style="padding:0 .15em">●</span>
     </div>
